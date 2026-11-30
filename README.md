@@ -1,36 +1,36 @@
 # Lac de Verre
 
-Thème sombre pour **Fichiers** dans Nextcloud. La palette Nuit associe du verre fumé, un fond bleu lac, des sélections bleu glacier et des dossiers pixel art ambrés. Les pictogrammes sont dessinés sur une grille de 16 × 16 pixels.
+A dark theme for the Nextcloud **Files** app. The Nuit palette combines smoked glass, a deep lake-blue background, glacier-blue highlights, and amber pixel-art folders. The icons are drawn on a 16 × 16 pixel grid.
 
 ## Installation
 
-Prérequis : Python 3.8+ sur la machine qui lance le script, accès à la commande `occ` et disponibilité de l’app [Custom CSS](https://apps.nextcloud.com/apps/theming_customcss) pour la version de Nextcloud installée. Le CSS cible les composants de **Nextcloud 33**.
+The installer requires Python 3.8 or later on the machine running the script and access to the `occ` command. The [Custom CSS](https://apps.nextcloud.com/apps/theming_customcss) app must be available for your Nextcloud version. The stylesheet targets **Nextcloud 33**.
 
-Depuis le répertoire du dépôt cloné, lance la commande adaptée à ton installation.
+From the cloned repository, run the command that matches your setup.
 
-| Installation Nextcloud | Commande |
+| Nextcloud setup | Command |
 | --- | --- |
 | Docker | `./install.py --docker nextcloud` |
 | Docker Compose | `./install.py --compose nextcloud` |
-| Installation sur le serveur | `./install.py --path /var/www/nextcloud` |
-| Snap ou autre commande `occ` | `./install.py --occ 'sudo nextcloud.occ'` |
+| Native server installation | `./install.py --path /var/www/nextcloud` |
+| Snap or another `occ` command | `./install.py --occ 'sudo nextcloud.occ'` |
 
-Remplace `nextcloud` par le nom de ton conteneur ou service. Pour Compose, lance le script depuis le répertoire de ton projet Compose en donnant le chemin vers le script. `--user` permet de choisir un autre compte que `www-data` pour Docker, Compose et l’installation sur le serveur.
+Replace `nextcloud` with your container or service name. With Docker Compose, run the script from your Compose project directory and pass the path to `install.py`. Use `--user` to specify a web server user other than `www-data` for Docker, Compose, or a native installation.
 
-L’installateur active ou installe Custom CSS si nécessaire et ajoute Lac de Verre dans un bloc dédié. Il conserve les règles CSS existantes autour de ce bloc. Recharge **Fichiers** après l’installation. Le thème s’applique à l’ensemble des utilisateurs auxquels Custom CSS est disponible.
+The installer installs or enables Custom CSS as needed and adds Lac de Verre in its own CSS block. It preserves any existing CSS rules outside that block. Reload **Files** after installation. The theme applies to all users who have access to Custom CSS.
 
-## Mise à jour et retrait
+## Updating and uninstalling
 
-Après un `git pull`, relance la même commande pour mettre à jour le bloc. Pour le retirer, ajoute `uninstall` à la commande, par exemple :
+After running `git pull`, rerun the installation command to update the theme. To uninstall it, add `uninstall` to the command. For example, with Docker run:
 
 ```sh
 ./install.py uninstall --docker nextcloud
 ```
 
-Custom CSS reste disponible pour les autres règles personnalisées. Évite de modifier ces règles depuis l’interface d’administration pendant que le script s’exécute.
+Custom CSS remains available for your other styles. Avoid editing those styles in the administration interface while the script is running.
 
-## Périmètre
+## Scope
 
-Cette première version applique la palette Nuit à Fichiers et à ses menus, y compris pour les utilisateurs qui ont choisi l’apparence claire standard. Les modes à contraste élevé conservent l’apparence native. La navigation et les menus utilisent des surfaces opaques quand le navigateur signale une préférence pour une transparence réduite ou ne prend pas en charge le flou.
+This first version applies the Nuit palette to Files and its menus, including for users who have selected the standard light appearance. High-contrast modes retain the native Nextcloud appearance. Navigation and menus use opaque surfaces when the browser reports a preference for reduced transparency or lacks support for background blur.
 
-Les icônes pixel art remplacent les pictogrammes de base des dossiers et des fichiers sans miniature. Les aperçus et les marqueurs de partage restent gérés par Nextcloud.
+Pixel-art icons replace the default folder icons and the icons for files without thumbnails. Nextcloud still handles previews and sharing badges.
