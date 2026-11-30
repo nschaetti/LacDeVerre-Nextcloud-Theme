@@ -1,0 +1,139 @@
+/* Lac de Verre · Nuit
+ * Scope the palette to authenticated Files, including its teleported menus.
+ * Keep the native palette in high-contrast and forced-colors modes.
+ */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(#content.app-files) {
+    --ldv-ink: #eef5ff;
+    --ldv-muted: #aabbd0;
+    --ldv-lake: #101c2b;
+    --ldv-panel: #142130;
+    --ldv-glass: rgb(16 28 43 / 82%);
+    --ldv-line: #33465b;
+    --ldv-ice: #9ad1ff;
+    --ldv-selection: #25435c;
+    --ldv-amber: #ffc881;
+    --ldv-background:
+      radial-gradient(ellipse at 19% 4%, #25577d 0%, transparent 52%),
+      radial-gradient(ellipse at 85% 88%, #244754 0%, transparent 49%),
+      linear-gradient(157deg, #0e2238 0%, #152d47 50%, #101923 100%);
+
+    --color-main-text: var(--ldv-ink);
+    --color-main-background: var(--ldv-panel);
+    --color-main-background-rgb: 20, 33, 48;
+    --color-main-background-translucent: rgb(20 33 48 / 97%);
+    --color-main-background-blur: var(--ldv-lake);
+    --filter-background-blur: none;
+    --color-background-hover: #1d3043;
+    --color-background-dark: #1f3347;
+    --color-background-darker: #2b435a;
+    --color-background-plain: var(--ldv-lake);
+    --color-background-plain-text: var(--ldv-ink);
+    --color-text-maxcontrast: var(--ldv-muted);
+    --color-text-maxcontrast-default: var(--ldv-muted);
+    --color-text-maxcontrast-background-blur: var(--ldv-muted);
+    --color-border: var(--ldv-line);
+    --color-border-dark: #496078;
+    --color-border-maxcontrast: #718ca7;
+
+    --color-primary: var(--ldv-ice);
+    --color-primary-text: #0b2335;
+    --color-primary-element: var(--ldv-ice);
+    --color-primary-element-rgb: 154, 209, 255;
+    --color-primary-element-hover: #b9e0ff;
+    --color-primary-element-text: #0b2335;
+    --color-primary-element-text-dark: #0b2335;
+    --color-primary-element-light: var(--ldv-selection);
+    --color-primary-element-light-hover: #2d506d;
+    --color-primary-element-light-text: var(--ldv-ink);
+    --color-primary-text-on-default: var(--ldv-ice);
+    --color-favorite: var(--ldv-amber);
+    --background-invert-if-dark: invert(100%);
+    --background-invert-if-bright: none;
+    --background-image-invert-if-bright: none;
+    --image-background: var(--ldv-background);
+
+    color: var(--ldv-ink);
+    color-scheme: dark;
+
+    & #header {
+      background-color: var(--ldv-lake);
+      border-block-end: 1px solid var(--ldv-line);
+    }
+
+    & #content.app-files {
+      background-color: transparent;
+
+      & :is(#app-navigation, #app-navigation-vue) {
+        background-color: var(--ldv-lake);
+        border-inline-end: 1px solid var(--ldv-line);
+      }
+
+      & :is(#app-content, #app-content-vue) {
+        background-color: var(--ldv-panel);
+      }
+
+      & .files-list__header {
+        border-block-end: 1px solid var(--ldv-line);
+        padding-block-end: var(--default-grid-baseline, 4px);
+      }
+
+      & .files-list__row--active:not(.files-list__row--dragover) {
+        background-color: var(--ldv-selection);
+      }
+
+      & :is(.files-list__row, .files-list__row-icon) .favorite-marker-icon {
+        color: var(--ldv-amber);
+      }
+
+      /* Replace only the base glyph. Keep previews, share and favorite overlays,
+       * and Nextcloud's own open-folder glyph during drag and drop.
+       */
+      & .files-list__row-icon > :is(.folder-icon, .file-icon) {
+        background-image: var(--ldv-pixel-icon);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 85%;
+        image-rendering: pixelated;
+      }
+
+      & .files-list__row-icon > .folder-icon {
+        --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQ0lEQVR42mNgGDSgwdvkPzomSfP/R6sxMNGGgA040YgVY3MZhsG4XIAPoxiCzwX4XDZqAJoBz2bGkoSxRiUpmGH4AADlA4aN5BSYSwAAAABJRU5ErkJggg==");
+      }
+
+      & .files-list__row-icon > .file-icon {
+        --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR42mNgoDawSm78jw0Trfnym/9YMVGGgBStvPoDA4MMSJm5n7AhhAwgaAguA4gOD1wGoBtG0ACYc5ExSQYMMxeQZQBFLsCVlIlO0rgyE0mZihQAAKehhrdkR/DdAAAAAElFTkSuQmCC");
+      }
+
+      & .files-list__row-icon > :is(.folder-icon, .file-icon) > svg {
+        opacity: 0;
+      }
+    }
+
+    & .v-popper__popper:is(.v-popper--theme-dropdown, .v-popper--theme-menu) .v-popper__inner {
+      background-color: var(--ldv-panel);
+      border-color: var(--ldv-line);
+    }
+
+    & :is(#header, #content.app-files) :focus-visible {
+      outline: 2px solid var(--ldv-ice);
+      outline-offset: -2px;
+    }
+  }
+
+  @supports (backdrop-filter: blur(12px)) {
+    @media not (prefers-reduced-transparency: reduce) {
+      body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(#content.app-files) {
+        --color-main-background-blur: var(--ldv-glass);
+        --filter-background-blur: blur(12px);
+
+        & #header,
+        & #content.app-files :is(#app-navigation, #app-navigation-vue),
+        & .v-popper__popper:is(.v-popper--theme-dropdown, .v-popper--theme-menu) .v-popper__inner {
+          background-color: var(--ldv-glass);
+          backdrop-filter: blur(12px);
+        }
+      }
+    }
+  }
+}
