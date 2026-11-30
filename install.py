@@ -2,6 +2,7 @@
 """Install or remove Lac de Verre using Nextcloud's occ command."""
 
 import argparse
+from base64 import b64encode
 import getpass
 from hashlib import sha256
 import json
@@ -91,9 +92,12 @@ def main():
     current = read_config(command, "customcss")
     theme = None
     if args.action == "install":
-        theme = Path(__file__).with_name("lac-de-verre.css").read_text(encoding="utf-8")
+        theme_dir = Path(__file__).resolve().parent
+        theme = (theme_dir / "lac-de-verre.css").read_text(encoding="utf-8")
         if not theme.strip():
             raise ValueError("lac-de-verre.css is empty")
+        wallpaper = b64encode((theme_dir / "wallpaper.webp").read_bytes()).decode("ascii")
+        theme += f'\n:root {{ --ldv-wallpaper: url("data:image/webp;base64,{wallpaper}"); }}\n'
 
     updated = update_stylesheet(current, theme)
     # Leave room for the --value= prefix and the terminating NUL on Linux.

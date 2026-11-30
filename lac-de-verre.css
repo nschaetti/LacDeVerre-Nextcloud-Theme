@@ -5,29 +5,27 @@
  */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
   body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
-    --ldv-ink: #eef5ff;
-    --ldv-muted: #aabbd0;
-    --ldv-lake: #101c2b;
-    --ldv-panel: #142130;
-    --ldv-glass: rgb(16 28 43 / 82%);
-    --ldv-line: #33465b;
-    --ldv-ice: #9ad1ff;
-    --ldv-selection: #25435c;
+    --ldv-ink: #eef2f8;
+    --ldv-muted: #b7c2d4;
+    --ldv-lake: #151d2b;
+    --ldv-panel: #1a2230;
+    --ldv-glass: rgb(14 21 33 / 74%);
+    --ldv-pane: rgb(21 29 43 / 18%);
+    --ldv-line: rgb(184 206 234 / 15%);
+    --ldv-ice: #b0c8ef;
+    --ldv-selection: #303e55;
     --ldv-amber: #ffc881;
-    --ldv-background:
-      radial-gradient(ellipse at 19% 4%, #25577d 0%, transparent 52%),
-      radial-gradient(ellipse at 85% 88%, #244754 0%, transparent 49%),
-      linear-gradient(157deg, #0e2238 0%, #152d47 50%, #101923 100%);
+    --ldv-inset: clamp(28px, 6.4vw, 144px);
 
     --color-main-text: var(--ldv-ink);
     --color-main-background: var(--ldv-panel);
-    --color-main-background-rgb: 20, 33, 48;
-    --color-main-background-translucent: rgb(20 33 48 / 97%);
+    --color-main-background-rgb: 26, 34, 48;
+    --color-main-background-translucent: rgb(26 34 48 / 97%);
     --color-main-background-blur: var(--ldv-lake);
     --filter-background-blur: none;
-    --color-background-hover: #1d3043;
-    --color-background-dark: #1f3347;
-    --color-background-darker: #2b435a;
+    --color-background-hover: #252f40;
+    --color-background-dark: #2b3545;
+    --color-background-darker: #354158;
     --color-background-plain: var(--ldv-lake);
     --color-background-plain-text: var(--ldv-ink);
     --color-text-maxcontrast: var(--ldv-muted);
@@ -40,22 +38,28 @@
     --color-primary: var(--ldv-ice);
     --color-primary-text: #0b2335;
     --color-primary-element: var(--ldv-ice);
-    --color-primary-element-rgb: 154, 209, 255;
-    --color-primary-element-hover: #b9e0ff;
+    --color-primary-element-rgb: 176, 200, 239;
+    --color-primary-element-hover: #c9dbf9;
     --color-primary-element-text: #0b2335;
     --color-primary-element-text-dark: #0b2335;
     --color-primary-element-light: var(--ldv-selection);
-    --color-primary-element-light-hover: #2d506d;
+    --color-primary-element-light-hover: #3a4a64;
     --color-primary-element-light-text: var(--ldv-ink);
     --color-primary-text-on-default: var(--ldv-ice);
     --color-favorite: var(--ldv-amber);
     --background-invert-if-dark: invert(100%);
     --background-invert-if-bright: none;
     --background-image-invert-if-bright: none;
-    --image-background: var(--ldv-background);
 
     color: var(--ldv-ink);
     color-scheme: dark;
+    background-color: #16283b;
+    background-image:
+      linear-gradient(173deg, rgb(7 13 24 / 12%), transparent 47%, rgb(7 13 24 / 12%)),
+      var(--ldv-wallpaper, var(--image-background, none));
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 
     & #header {
       background-color: var(--ldv-lake);
@@ -63,7 +67,8 @@
     }
 
     & :is(#content, #content-vue).app-files {
-      background-color: transparent;
+      background-color: var(--ldv-panel);
+      border: 1px solid var(--ldv-line);
 
       & :is(#app-navigation, #app-navigation-vue) {
         background-color: var(--ldv-lake);
@@ -71,12 +76,21 @@
       }
 
       & :is(#app-content, #app-content-vue) {
-        background-color: var(--ldv-panel);
+        background-color: transparent;
       }
 
       & .files-list__header {
         border-block-end: 1px solid var(--ldv-line);
-        padding-block-end: var(--default-grid-baseline, 4px);
+        padding-block: 4px 8px;
+      }
+
+      & .files-list__header-workspace .rich-workspace--preview {
+        --color-main-background: transparent;
+      }
+
+      & .app-navigation-entry.active {
+        --color-primary-element: var(--ldv-selection);
+        --color-primary-element-text: var(--ldv-ink);
       }
 
       & .files-list__row--active:not(.files-list__row--dragover) {
@@ -122,17 +136,74 @@
     }
   }
 
+  @media (width > 1024px) {
+    body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
+      & #header,
+      & :is(#content, #content-vue).app-files {
+        margin: 0 auto;
+        inset-inline: var(--ldv-inset);
+        width: auto;
+        max-width: 1480px;
+      }
+
+      & #header {
+        top: 16px;
+        padding-inline: 10px;
+        border: 1px solid var(--ldv-line);
+        border-radius: 12px;
+      }
+
+      & :is(#content, #content-vue).app-files {
+        top: calc(var(--header-height) + 29px);
+        bottom: clamp(24px, 5vh, 58px);
+        height: auto;
+        border-radius: 16px;
+        box-shadow: 0 24px 56px rgb(5 11 24 / 44%);
+
+        & #app-navigation-vue {
+          --app-navigation-max-width: clamp(226px, 19vw, 254px);
+        }
+
+        & :is(#app-content, #app-content-vue) {
+          padding-inline: clamp(8px, 1.15vw, 18px);
+        }
+      }
+    }
+  }
+
   @supports (backdrop-filter: blur(12px)) {
     @media not (prefers-reduced-transparency: reduce) {
       body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
         --color-main-background-blur: var(--ldv-glass);
-        --filter-background-blur: blur(12px);
+        --filter-background-blur: blur(14px);
 
         & #header,
-        & :is(#content, #content-vue).app-files :is(#app-navigation, #app-navigation-vue),
-        & .v-popper__popper:is(.v-popper--theme-dropdown, .v-popper--theme-menu) .v-popper__inner {
+        & :is(#content, #content-vue).app-files {
           background-color: var(--ldv-glass);
-          backdrop-filter: blur(12px);
+          backdrop-filter: blur(14px) saturate(115%);
+        }
+
+        & .v-popper__popper:is(.v-popper--theme-dropdown, .v-popper--theme-menu) .v-popper__inner {
+          background-color: rgb(20 28 42 / 94%);
+          backdrop-filter: blur(14px);
+        }
+
+        & :is(#content, #content-vue).app-files .files-list__thead {
+          background-color: rgb(23 31 46 / 94%);
+        }
+
+        @media (width > 1024px) {
+          & :is(#content, #content-vue).app-files {
+            & .files-navigation.app-navigation {
+              background-color: transparent;
+              backdrop-filter: none;
+            }
+
+            & :is(#app-navigation, #app-navigation-vue) {
+              background-color: var(--ldv-pane);
+              backdrop-filter: none;
+            }
+          }
         }
       }
     }
