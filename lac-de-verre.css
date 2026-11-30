@@ -1,9 +1,10 @@
 /* Lac de Verre · Nuit
  * Scope the palette to authenticated Files, including its teleported menus.
+ * Nextcloud mounts Files into #content, then Vue replaces it with #content-vue.
  * Keep the native palette in high-contrast and forced-colors modes.
  */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(#content.app-files) {
+  body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
     --ldv-ink: #eef5ff;
     --ldv-muted: #aabbd0;
     --ldv-lake: #101c2b;
@@ -61,7 +62,7 @@
       border-block-end: 1px solid var(--ldv-line);
     }
 
-    & #content.app-files {
+    & :is(#content, #content-vue).app-files {
       background-color: transparent;
 
       & :is(#app-navigation, #app-navigation-vue) {
@@ -115,7 +116,7 @@
       border-color: var(--ldv-line);
     }
 
-    & :is(#header, #content.app-files) :focus-visible {
+    & :is(#header, :is(#content, #content-vue).app-files) :focus-visible {
       outline: 2px solid var(--ldv-ice);
       outline-offset: -2px;
     }
@@ -123,12 +124,12 @@
 
   @supports (backdrop-filter: blur(12px)) {
     @media not (prefers-reduced-transparency: reduce) {
-      body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(#content.app-files) {
+      body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
         --color-main-background-blur: var(--ldv-glass);
         --filter-background-blur: blur(12px);
 
         & #header,
-        & #content.app-files :is(#app-navigation, #app-navigation-vue),
+        & :is(#content, #content-vue).app-files :is(#app-navigation, #app-navigation-vue),
         & .v-popper__popper:is(.v-popper--theme-dropdown, .v-popper--theme-menu) .v-popper__inner {
           background-color: var(--ldv-glass);
           backdrop-filter: blur(12px);
