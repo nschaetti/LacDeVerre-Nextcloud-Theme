@@ -1,76 +1,119 @@
 /* Lac de Verre · Nuit
- * Scope the palette to authenticated Files, including its teleported menus.
- * Nextcloud mounts Files into #content, then Vue replaces it with #content-vue.
- * Keep the native palette in high-contrast and forced-colors modes.
+ *
+ * Pour personnaliser le thème, commence par les variables --ldv-* ci-dessous.
+ * Dans rgb(13 20 36 / 64%), les trois nombres donnent la teinte RVB.
+ * Le pourcentage donne l’opacité : plus il est bas, plus le wallpaper ressort.
+ * Les règles qui utilisent chaque variable se trouvent plus bas dans ce fichier.
+ *
+ * Ce style s’applique à Fichiers après connexion. Nextcloud charge d’abord
+ * #content, puis Vue le remplace par #content-vue. & reprend le sélecteur parent.
+ * Les modes à contraste élevé conservent le thème natif.
  */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
   body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
+    /* Texte principal de Fichiers, y compris les libellés de sélection. */
     --ldv-ink: #eef2f8;
+    /* Texte secondaire, par exemple les dates et les métadonnées. */
     --ldv-muted: #b7c2d4;
+    /* Fond solide de la barre latérale en affichage compact. Sert aussi en transparence réduite. */
     --ldv-lake: #151d2b;
+    /* Fond solide de référence des composants Nextcloud. Remplace le verre en transparence réduite. */
     --ldv-panel: #1a2230;
+    /* Teinte du grand panneau Fichiers. Baisse le pourcentage pour voir davantage le wallpaper. */
     --ldv-glass: rgb(13 20 36 / 64%);
+    /* Teinte ajoutée à la navigation latérale sur bureau, par-dessus le verre du panneau. */
     --ldv-pane: rgb(10 16 30 / 18%);
+    /* Teinte et opacité de la barre supérieure sur toute la largeur de la page. */
     --ldv-header: rgb(10 18 34 / 22%);
+    /* Fond des menus déroulants. Une opacité élevée facilite la lecture. */
     --ldv-menu: rgb(20 28 42 / 90%);
+    /* Fond de la ligne des titres de colonnes, comme Nom, Taille et Modifié. */
     --ldv-table-head: rgb(23 31 46 / 94%);
+    /* Rayon du flou du wallpaper sous le panneau. Sert aussi au flou des menus. */
     --ldv-blur: blur(18px);
+    /* Rayon du flou derrière la barre supérieure, indépendant du grand panneau. */
     --ldv-header-blur: blur(12px);
+    /* Couleur des contours et séparateurs, notamment sous la barre supérieure et la barre d’outils. */
     --ldv-line: rgb(184 206 234 / 15%);
+    /* Accent des boutons principaux, des liens et du contour de focus au clavier. */
     --ldv-ice: #b0c8ef;
+    /* Fond de l’entrée active dans la navigation et des lignes actives de la liste. */
     --ldv-selection: #303e55;
+    /* Couleur de l’étoile des favoris. Le dessin des icônes de dossiers est défini plus bas. */
     --ldv-amber: #ffc881;
+    /* Espace sur bureau autour du panneau, y compris entre la barre supérieure et le panneau. */
     --ldv-inset: 30px;
+    /* Position du haut du panneau en affichage compact, calée sous la barre supérieure. */
     --ldv-panel-top: var(--header-height);
+    /* Marges natives de Nextcloud en affichage compact, reprises par le calque flouté. */
     --ldv-panel-edge: var(--body-container-margin);
+    /* Arrondi natif du panneau en affichage compact. */
     --ldv-panel-radius: var(--body-container-radius);
 
+    /* Variables transmises aux composants Nextcloud. Commence par modifier les variables --ldv-* qui les alimentent. */
     --color-main-text: var(--ldv-ink);
     --color-main-background: var(--ldv-panel);
+    /* Copie RVB de --ldv-panel sans # ni fonction rgb(). À synchroniser si tu changes le fond solide. */
     --color-main-background-rgb: 26, 34, 48;
+    /* Version à 97 % du fond solide utilisée par certains composants Nextcloud. */
     --color-main-background-translucent: rgb(26 34 48 / 97%);
     --color-main-background-blur: var(--ldv-glass);
     --filter-background-blur: var(--ldv-blur);
+    /* Fond au survol. */
     --color-background-hover: #252f40;
+    /* Fond des surfaces secondaires légèrement surélevées. */
     --color-background-dark: #2b3545;
+    /* Fond des surfaces secondaires plus marquées. */
     --color-background-darker: #354158;
+    /* Ces trois variantes appliquent le texte secondaire aux fonds solides et floutés. */
     --color-text-maxcontrast: var(--ldv-muted);
     --color-text-maxcontrast-default: var(--ldv-muted);
     --color-text-maxcontrast-background-blur: var(--ldv-muted);
+    /* Traits discrets, traits renforcés et bordures à contraste marqué. */
     --color-border: var(--ldv-line);
     --color-border-dark: #496078;
     --color-border-maxcontrast: #718ca7;
 
+    /* Accent transmis à Nextcloud. Les variantes *-text sont les couleurs du texte sur les boutons. */
     --color-primary: var(--ldv-ice);
     --color-primary-text: #0b2335;
     --color-primary-element: var(--ldv-ice);
+    /* Copie RVB de --ldv-ice. À synchroniser si tu changes l’accent. */
     --color-primary-element-rgb: 176, 200, 239;
+    /* Fond d’un bouton principal au survol. */
     --color-primary-element-hover: #c9dbf9;
     --color-primary-element-text: #0b2335;
     --color-primary-element-text-dark: #0b2335;
+    /* Accent doux pour les sélections, suivi des variantes de survol et de texte. */
     --color-primary-element-light: var(--ldv-selection);
     --color-primary-element-light-hover: #3a4a64;
     --color-primary-element-light-text: var(--ldv-ink);
+    /* Couleur de l’accent lorsqu’il est affiché comme texte sur le fond normal. */
     --color-primary-text-on-default: var(--ldv-ice);
     --color-favorite: var(--ldv-amber);
+    /* Filtres des icônes natives selon le fond. Le fond d’écran lui-même est réglé dans Nextcloud. */
     --background-invert-if-dark: invert(100%);
     --background-invert-if-bright: none;
 
     color: var(--ldv-ink);
+    /* Demande des contrôles natifs sombres au navigateur, par exemple certaines barres de défilement. */
     color-scheme: dark;
 
-    /* Blur the configured wallpaper inside the glass, including when backdrops cannot sample the page background. */
+    /* Calque du wallpaper flouté sous le panneau. Il évite de dépendre de backdrop-filter pour le grand panneau. */
     &::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
+      /* Récupère le wallpaper ou la couleur de fond sélectionnés dans les paramètres Nextcloud. */
       background: inherit;
       filter: var(--ldv-blur);
+      /* Découpe le flou aux dimensions du panneau pour garder le fond net dans les marges. */
       clip-path: inset(var(--ldv-panel-top) var(--ldv-panel-edge) var(--ldv-panel-edge) round var(--ldv-panel-radius));
     }
 
+    /* Barre supérieure de Nextcloud sur la largeur de la page. */
     & #header {
       background-color: var(--ldv-header);
       border-block-end: 1px solid var(--ldv-line);
@@ -78,37 +121,45 @@
       backdrop-filter: var(--ldv-header-blur);
     }
 
+    /* Contour et teinte du grand panneau Fichiers. */
     & :is(#content, #content-vue).app-files {
       background-color: var(--ldv-glass);
       border: 1px solid var(--ldv-line);
 
+      /* Navigation à gauche, avec un séparateur du côté des fichiers. */
       & :is(#app-navigation, #app-navigation-vue) {
         background-color: var(--ldv-lake);
         border-inline-end: 1px solid var(--ldv-line);
       }
 
+      /* La zone centrale laisse apparaître le verre du panneau sous la liste. */
       & :is(#app-content, #app-content-vue) {
         background-color: transparent;
       }
 
+      /* Barre d’outils avec Nouveau, fil d’Ariane et filtres. padding-block règle l’espace en haut puis en bas. */
       & .files-list__header {
         border-block-end: 1px solid var(--ldv-line);
         padding-block: 4px 8px;
       }
 
+      /* En-tête du tableau des fichiers, distinct de la barre d’outils. */
       & .files-list__thead {
         background-color: var(--ldv-table-head);
       }
 
+      /* Aperçu du README affiché au-dessus de la liste. */
       & .files-list__header-workspace .rich-workspace--preview {
         --color-main-background: transparent;
       }
 
+      /* Élément actif dans la navigation latérale, par exemple Tous les fichiers. */
       & .app-navigation-entry.active {
         --color-primary-element: var(--ldv-selection);
         --color-primary-element-text: var(--ldv-ink);
       }
 
+      /* Ligne active de la liste. Le glisser-déposer conserve son propre indicateur. */
       & .files-list__row--active:not(.files-list__row--dragover) {
         background-color: var(--ldv-selection);
       }
@@ -117,30 +168,33 @@
         color: var(--ldv-amber);
       }
 
-      /* Replace only the base glyph. Keep previews, share and favorite overlays,
-       * and Nextcloud's own open-folder glyph during drag and drop.
-       */
+      /* Icônes pixel art de base. Les miniatures, les badges et l’icône de dossier ouvert restent gérés par Nextcloud. */
       & .files-list__row-icon > :is(.folder-icon, .file-icon) {
         background-image: var(--ldv-pixel-icon);
         background-position: center;
         background-repeat: no-repeat;
+        /* Taille de l’icône pixel art par rapport à la zone réservée par Nextcloud. */
         background-size: 85%;
         image-rendering: pixelated;
       }
 
+      /* Image PNG intégrée de l’icône de dossier. */
       & .files-list__row-icon > .folder-icon {
         --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQ0lEQVR42mNgGDSgwdvkPzomSfP/R6sxMNGGgA040YgVY3MZhsG4XIAPoxiCzwX4XDZqAJoBz2bGkoSxRiUpmGH4AADlA4aN5BSYSwAAAABJRU5ErkJggg==");
       }
 
+      /* Image PNG intégrée de l’icône générique de fichier. */
       & .files-list__row-icon > .file-icon {
         --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR42mNgoDawSm78jw0Trfnym/9YMVGGgBStvPoDA4MMSJm5n7AhhAwgaAguA4gOD1wGoBtG0ACYc5ExSQYMMxeQZQBFLsCVlIlO0rgyE0mZihQAAKehhrdkR/DdAAAAAElFTkSuQmCC");
       }
 
       & .files-list__row-icon > :is(.folder-icon, .file-icon) > svg {
+        /* Masque le dessin SVG natif sous l’icône pixel art. */
         opacity: 0;
       }
     }
 
+    /* Menus flottants, notamment le menu d’actions d’un fichier. */
     & .v-popper__popper:is(.v-popper--theme-dropdown, .v-popper--theme-menu) .v-popper__inner {
       background-color: var(--ldv-menu);
       border-color: var(--ldv-line);
@@ -148,14 +202,17 @@
       backdrop-filter: var(--ldv-blur);
     }
 
+    /* Focus clavier visible sur les commandes de la barre supérieure et de Fichiers. */
     & :is(#header, :is(#content, #content-vue).app-files) :focus-visible {
       outline: 2px solid var(--ldv-ice);
       outline-offset: -2px;
     }
 
+    /* Mise en page bureau. À 1024 px et en dessous, Nextcloud garde sa disposition compacte. */
     @media (width > 1024px) {
       --ldv-panel-top: calc(var(--header-height) + var(--ldv-inset));
       --ldv-panel-edge: var(--ldv-inset);
+      /* Arrondi du panneau sur bureau. La découpe du flou suit le même rayon. */
       --ldv-panel-radius: 16px;
 
       & :is(#content, #content-vue).app-files {
@@ -166,8 +223,10 @@
         width: auto;
         height: auto;
         border-radius: var(--ldv-panel-radius);
+        /* Ombre du panneau. 24px règle le décalage vertical, 56px le rayon du flou. */
         box-shadow: 0 24px 56px rgb(5 11 24 / 44%);
 
+        /* Calque externe de la navigation. Sa transparence laisse apparaître le verre du panneau. */
         & .files-navigation.app-navigation {
           background-color: transparent;
           -webkit-backdrop-filter: none;
@@ -181,15 +240,18 @@
         }
 
         & #app-navigation-vue {
+          /* Largeur maximale de la navigation sur bureau, entre 226 et 254 px selon la fenêtre. */
           --app-navigation-max-width: clamp(226px, 19vw, 254px);
         }
 
         & :is(#app-content, #app-content-vue) {
+          /* Espace horizontal à l’intérieur de la liste sur bureau, entre 8 et 18 px. */
           padding-inline: clamp(8px, 1.15vw, 18px);
         }
       }
     }
 
+    /* Si le navigateur signale une préférence pour la transparence réduite, utilise les fonds solides et coupe le flou. */
     @media (prefers-reduced-transparency: reduce) {
       --ldv-glass: var(--ldv-panel);
       --ldv-pane: var(--ldv-lake);
