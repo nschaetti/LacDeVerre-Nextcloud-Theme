@@ -1,64 +1,105 @@
-# Lac de Verre
+# Lac de Verre — Alpine Winter
 
-A dark theme for the Nextcloud **Files** app. The Nuit palette combines smoked glass, a deep lake-blue background, glacier-blue highlights, and amber pixel-art folders. On desktop, the Files panel floats over the background selected in Nextcloud, with configurable spacing around the panel and a full-width translucent header. The icons are drawn on a 16 × 16 pixel grid.
+A glass-inspired, dark, customizable Nextcloud theme. This update targets Nextcloud 33 and the Custom CSS app (`theming_customcss`). No Nextcloud source file is patched.
 
-## Installation
+## Install or update
 
-The installer requires Python 3.8 or later on the machine running the script and access to the `occ` command. The [Custom CSS](https://apps.nextcloud.com/apps/theming_customcss) app must be available for your Nextcloud version. The stylesheet targets **Nextcloud 33**.
+From the repository root, with Python 3 and permission to run Nextcloud's `occ`:
 
-From the cloned repository, run the command that matches your setup.
+```bash
+# Interactive variant selection (Docker)
+./install.py --docker nextcloud
 
-| Nextcloud setup | Command |
-| --- | --- |
-| Docker | `./install.py --docker nextcloud` |
-| Docker Compose | `./install.py --compose nextcloud` |
-| Native server installation | `./install.py --path /var/www/nextcloud` |
-| Snap or another `occ` command | `./install.py --occ 'sudo nextcloud.occ'` |
+# Non-interactive installation or variant switch
+./install.py --docker nextcloud --variant alpine-winter
 
-Replace `nextcloud` with your container or service name. With Docker Compose, run the script from your Compose project directory and pass the path to `install.py`. Use `--user` to specify a web server user other than `www-data` for Docker, Compose, or a native installation.
-
-The installer installs or enables Custom CSS as needed and adds Lac de Verre in its own CSS block. It preserves any existing CSS rules outside that block. Reload **Files** after installation. The theme applies to all users who have access to Custom CSS.
-
-## Customization
-
-Edit the `--ldv-*` variables near the top of [lac-de-verre.css](lac-de-verre.css). Use a value such as `rgb(180 205 245 / 35%)` to set color and opacity together.
-
-| What you want to change | Variables |
-| --- | --- |
-| Top bar, panel, sidebar, toolbar and table borders | `--ldv-border-*` and the corresponding `*-width` |
-| Button fills, labels, icons and borders | `--ldv-button-primary-*`, `--ldv-button-secondary-*`, `--ldv-button-tertiary-*` |
-| Checkbox square and checkmark | `--ldv-check-*` |
-| Text fields, placeholders and focus | `--ldv-input-*` |
-| Profile menu under the avatar | `--ldv-profile-*` |
-| File action menus | `--ldv-menu-*` and `--ldv-menu` for the background |
-
-To try an override in Stylus, scope the style to your Nextcloud site and use the same selector as the theme.
-
-```css
-body#body-user:not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):has(:is(#content, #content-vue).app-files) {
-  --ldv-border-header: rgb(180 205 245 / 35%);
-  --ldv-profile-bg: rgb(15 26 44 / 75%);
-  --ldv-profile-padding: 8px;
-  --ldv-profile-blur: blur(18px);
-}
+# List all available variants (no server needed)
+./install.py --list-variants
 ```
 
-You can also put that rule after the managed block in Nextcloud Custom CSS. The installer replaces the managed block on each update and preserves CSS outside it. To make a permanent change in the repository, edit the variables in `lac-de-verre.css` and rerun the installer.
+Replace `nextcloud` with your actual container name (`docker ps`). The installer enables/installs Custom CSS if needed, updates only the block between `/* BEGIN Lac de Verre */` and `/* END Lac de Verre */`, preserves unrelated custom CSS and refreshes the cachebuster. Running it again updates the same block instead of appending it. When stdin/stdout are not interactive, the previously installed variant is reused, or Alpine Winter is selected on the first install.
 
-## Updating and uninstalling
+Other supported deployments:
 
-After running `git pull`, rerun the installation command to update the theme. To uninstall it, add `uninstall` to the command. For example, with Docker run:
+```bash
+./install.py --compose nextcloud --variant alpine-winter
+./install.py --path /var/www/nextcloud --user www-data
+./install.py --occ 'sudo nextcloud.occ'
+```
 
-```sh
+To remove only Lac de Verre and preserve unrelated custom CSS:
+
+```bash
 ./install.py uninstall --docker nextcloud
 ```
 
-Custom CSS remains available for your other styles. Avoid editing those styles in the administration interface while the script is running.
+If the stylesheet prevents access to the interface, use the uninstall command from a terminal. If the block markers are damaged, inspect `occ config:app:get theming_customcss customcss` before making changes. Do not delete the entire Custom CSS setting unless you intend to lose every other customization too.
 
-## Scope
+## Screens
 
-Choose your background in your personal Nextcloud appearance settings. The included [Alpine lake wallpaper](wallpaper.webp) is available to download and select there.
+- **Files**: original Alpine Winter design, including pixel-art icons, glass panel, toolbar, file rows and navigation.
+- **Login**: guest card, inputs, button styling; native authentication and logo retained.
+- **Dashboard**: translucent panel and independently configurable widgets.
+- **Calendar**: sidebar, calendar grid, today indicator and event radius; event colors are left to Nextcloud Calendar.
+- **Personal settings and administration**: section cards, legacy navigation and forms.
+- Shared header, buttons, checkboxes, inputs and profile/action menus on supported screens.
 
-The theme applies the Nuit palette to Files and its menus, including for users who have selected the standard light appearance. High-contrast modes retain the native Nextcloud appearance. Navigation and menus use opaque surfaces when the browser reports a preference for reduced transparency or lacks support for background blur.
+The theme is intentionally scoped to the listed screens; unrelated apps retain their native appearance. High-contrast modes bypass the theme; reduced transparency disables blur and uses opaque surfaces. The theme is dark regardless of the ordinary light/dark preference. Nextcloud still manages the wallpaper: use the existing `wallpaper.webp` or choose your own in the appearance settings. The login background is also managed natively and can differ from an authenticated user's wallpaper.
 
-Pixel-art icons replace the default folder icons and the icons for files without thumbnails. Nextcloud still handles previews and sharing badges.
+## Project structure
+
+```text
+LacDeVerre-Nextcloud-Theme/
+├── install.py                   # Install, switch, remove
+├── theme.py                     # Discover and assemble variants
+├── lac-de-verre.css             # Generated standalone Alpine Winter CSS
+├── styles/
+│   ├── 00-nextcloud.css          # Map theme tokens to Nextcloud variables
+│   ├── 10-layout.css            # Header, panel and navigation
+│   ├── 20-components.css        # Buttons, inputs, checkboxes and menus
+│   ├── 30-files.css
+│   ├── 40-login.css
+│   ├── 50-dashboard.css
+│   ├── 60-calendar.css
+│   ├── 70-settings.css
+│   └── 90-accessibility.css
+├── variants/
+│   └── alpine-winter/
+│       ├── variant.json
+│       └── tokens.css            # All variant-specific visual values
+└── tests/
+    └── test_theme.py
+```
+
+The `styles/*.css` and variant token files are **fragments** of a nested CSS rule. They are assembled inside the same body scope and accessibility media query. Do not paste them individually into Custom CSS: use the generated `lac-de-verre.css` or run the installer. CSS nesting is native; no Node.js, Sass or package installation is required.
+
+## Create another variant
+
+```bash
+cp -r variants/alpine-winter variants/my-variant
+```
+
+Edit `variants/my-variant/variant.json` to change its display name, then edit `tokens.css`. The variant id is its folder name. It will automatically appear in the installation menu. If the variant needs its own extra rules, add `overrides.css` inside that directory using `&` as the shared body selector. Accessibility rules are applied last.
+
+Keep `--ldv-panel-rgb` and `--ldv-ice-rgb` synchronized with their corresponding colors. The tokens have comments in French. The wallpaper remains external to CSS so images are not embedded in the database configuration.
+
+Preview a variant using Stylus or Nextcloud Custom CSS by generating a single file:
+
+```bash
+python3 theme.py --variant my-variant --output my-variant.css
+```
+
+After editing Alpine Winter, regenerate the committed standalone stylesheet:
+
+```bash
+python3 theme.py --variant alpine-winter --output lac-de-verre.css
+python3 -m unittest discover -s tests -v
+```
+
+## Compatibility and testing
+
+The source is designed for modern Firefox/Chromium with CSS nesting and `:has()`. The login, dashboard and settings selectors were checked against Nextcloud 33 source. Calendar uses FullCalendar CSS variables and should be checked against your installed Calendar version. The automated tests cover variant discovery/selection, assembly, migration, idempotent replacement and uninstallation; they do not replace visual tests on a real instance.
+
+For first installation, verify login in a private browser window, Dashboard widgets, Calendar month/week/day, preferences and administration, then Files in list/grid modes. Check compact screens and high-contrast settings. No live Nextcloud instance was available to visually validate this update.
+
+The existing repository license and wallpaper are unchanged by this update.

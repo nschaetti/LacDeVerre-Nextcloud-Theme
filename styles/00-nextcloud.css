@@ -1,0 +1,48 @@
+/* Variables transmises aux composants Nextcloud. Commence par modifier les variables --ldv-* qui les alimentent. */
+--color-main-text: var(--ldv-ink);
+--color-main-background: var(--ldv-panel);
+/* Copie RVB de --ldv-panel sans # ni fonction rgb(). À synchroniser si tu changes le fond solide. */
+--color-main-background-rgb: var(--ldv-panel-rgb);
+/* Version à 97 % du fond solide utilisée par certains composants Nextcloud. */
+--color-main-background-translucent: var(--ldv-panel-translucent);
+--color-main-background-blur: var(--ldv-glass);
+--filter-background-blur: var(--ldv-blur);
+/* Fond au survol. */
+--color-background-hover: var(--ldv-hover);
+/* Fond des surfaces secondaires légèrement surélevées. */
+--color-background-dark: var(--ldv-raised);
+/* Fond des surfaces secondaires plus marquées. */
+--color-background-darker: var(--ldv-raised-strong);
+/* Ces trois variantes appliquent le texte secondaire aux fonds solides et floutés. */
+--color-text-maxcontrast: var(--ldv-muted);
+--color-text-maxcontrast-default: var(--ldv-muted);
+--color-text-maxcontrast-background-blur: var(--ldv-muted);
+/* Traits discrets, traits renforcés et bordures à contraste marqué. */
+--color-border: var(--ldv-line);
+--color-border-dark: var(--ldv-border-strong);
+--color-border-maxcontrast: var(--ldv-border-contrast);
+
+/* Accent transmis à Nextcloud. Les variantes *-text sont les couleurs du texte sur les boutons. */
+--color-primary: var(--ldv-ice);
+--color-primary-text: var(--ldv-accent-text);
+--color-primary-element: var(--ldv-ice);
+/* Copie RVB de --ldv-ice. À synchroniser si tu changes l’accent. */
+--color-primary-element-rgb: var(--ldv-ice-rgb);
+/* Fond d’un bouton principal au survol. */
+--color-primary-element-hover: var(--ldv-accent-hover);
+--color-primary-element-text: var(--ldv-accent-text);
+--color-primary-element-text-dark: var(--ldv-accent-text);
+/* Accent doux pour les sélections, suivi des variantes de survol et de texte. */
+--color-primary-element-light: var(--ldv-selection);
+--color-primary-element-light-hover: var(--ldv-selection-hover);
+--color-primary-element-light-text: var(--ldv-ink);
+/* Couleur de l’accent lorsqu’il est affiché comme texte sur le fond normal. */
+--color-primary-text-on-default: var(--ldv-ice);
+--color-favorite: var(--ldv-amber);
+/* Filtres des icônes natives selon le fond. Le fond d’écran lui-même est réglé dans Nextcloud. */
+--background-invert-if-dark: invert(100%);
+--background-invert-if-bright: none;
+
+color: var(--ldv-ink);
+/* Demande des contrôles natifs sombres au navigateur, par exemple certaines barres de défilement. */
+color-scheme: dark;

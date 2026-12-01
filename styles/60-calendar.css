@@ -1,0 +1,25 @@
+/* Agenda : FullCalendar expose ses propres variables. On conserve les couleurs
+ * de calendrier, les événements et les états de sélection/drag natifs. */
+& :is(#content, #content-vue).app-calendar {
+  background-color: var(--ldv-calendar-bg);
+  & .fc {
+    --fc-page-bg-color: var(--ldv-panel);
+    --fc-neutral-bg-color: var(--ldv-raised);
+    --fc-neutral-text-color: var(--ldv-muted);
+    --fc-border-color: var(--ldv-calendar-grid-line);
+    --fc-today-bg-color: var(--ldv-calendar-today-bg);
+    --fc-non-business-color: var(--ldv-calendar-offhours-bg);
+    --fc-now-indicator-color: var(--ldv-calendar-now);
+    --fc-list-event-hover-bg-color: var(--ldv-hover);
+    color: var(--ldv-ink);
+    & :is(.fc-col-header-cell, .fc-list-day-cushion) {
+      background-color: var(--ldv-calendar-heading-bg);
+    }
+    & :is(.fc-col-header-cell-cushion, .fc-daygrid-day-number, .fc-timegrid-axis-cushion) {
+      color: var(--ldv-ink);
+    }
+    & .fc-event {
+      border-radius: var(--ldv-calendar-event-radius);
+    }
+  }
+}

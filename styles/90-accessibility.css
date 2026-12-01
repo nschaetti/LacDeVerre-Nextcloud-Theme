@@ -1,0 +1,33 @@
+/* Focus clavier visible, y compris dans les menus montés hors de l'application. */
+& :is(#header, #content, #content-vue, .guest-content, .v-popper__popper) :focus-visible {
+  outline: var(--ldv-focus-width) solid var(--ldv-focus-color);
+  outline-offset: -2px;
+}
+
+/* Les préférences de contraste élevé désactivent le thème entier (theme.py).
+ * La transparence réduite conserve la palette, mais supprime les effets. */
+@media (prefers-reduced-transparency: reduce) {
+  --ldv-glass: var(--ldv-panel);
+  --ldv-pane: var(--ldv-lake);
+  --ldv-header: var(--ldv-lake);
+  --ldv-menu: var(--ldv-panel);
+  --ldv-profile-bg: var(--ldv-panel);
+  --ldv-menu-blur: none;
+  --ldv-profile-blur: none;
+  --ldv-table-head: var(--ldv-panel);
+  --ldv-blur: none;
+  --ldv-header-blur: none;
+  --ldv-login-bg: var(--ldv-panel);
+  --ldv-login-blur: none;
+  --ldv-dashboard-widget-bg: var(--ldv-panel);
+  --ldv-settings-section-bg: var(--ldv-panel);
+  --ldv-calendar-today-bg: var(--ldv-selection);
+
+  &:is(#body-user)::before {
+    display: none;
+  }
+  &:is(#body-user) #header {
+    --color-background-plain-text: var(--ldv-ink);
+    --background-image-invert-if-bright: none;
+  }
+}

@@ -1,0 +1,86 @@
+& :is(#content, #content-vue).app-files {
+  /* Barre d’outils avec Nouveau, fil d’Ariane et filtres. padding-block règle l’espace en haut puis en bas. */
+  & .files-list__header {
+    border-block-end: var(--ldv-border-toolbar-width) solid var(--ldv-border-toolbar);
+    padding-block: var(--ldv-toolbar-padding-block);
+    padding-inline: var(--ldv-toolbar-padding-inline);
+    gap: var(--ldv-toolbar-gap);
+  }
+
+  /* En-tête du tableau des fichiers, distinct de la barre d’outils. */
+  & .files-list__thead {
+    background-color: var(--ldv-table-head);
+    padding: var(--ldv-table-head-padding);
+    & > tr {
+      border-block-end: var(--ldv-border-table-head-width) solid var(--ldv-border-table-head);
+    }
+  }
+
+  & .files-list__tfoot {
+    background-color: var(--ldv-footer-bg);
+    padding: var(--ldv-table-footer-padding);
+    & > tr {
+      border-block-start: var(--ldv-border-table-footer-width) solid var(--ldv-border-table-footer);
+    }
+  }
+
+  & .files-list:not(.files-list--grid) .files-list__row {
+    border-block-end: var(--ldv-border-table-row-width) solid var(--ldv-border-table-row);
+    & > :is(td, th) {
+      padding-block: var(--ldv-table-cell-padding-block);
+      padding-inline: var(--ldv-table-cell-padding-inline);
+    }
+  }
+
+  & .files-list--grid tbody.files-list__tbody {
+    --item-padding: var(--ldv-table-grid-padding);
+  }
+  & .files-list__filters:not(:empty) {
+    padding-block: var(--ldv-filter-padding-block);
+  }
+
+  /* Aperçu du README affiché au-dessus de la liste. */
+  & .files-list__header-workspace .rich-workspace--preview {
+    --color-main-background: transparent;
+  }
+
+  /* Élément actif dans la navigation latérale, par exemple Tous les fichiers. */
+  & .app-navigation-entry.active {
+    --color-primary-element: var(--ldv-sidebar-active-bg);
+    --color-primary-element-text: var(--ldv-ink);
+  }
+
+  /* Ligne active de la liste. Le glisser-déposer conserve son propre indicateur. */
+  & .files-list__row--active:not(.files-list__row--dragover) {
+    background-color: var(--ldv-selection);
+  }
+
+  & :is(.files-list__row, .files-list__row-icon) .favorite-marker-icon {
+    color: var(--ldv-amber);
+  }
+
+  /* Icônes pixel art de base. Les miniatures, les badges et l’icône de dossier ouvert restent gérés par Nextcloud. */
+  & .files-list__row-icon > :is(.folder-icon, .file-icon) {
+    background-image: var(--ldv-pixel-icon);
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Taille de l’icône pixel art par rapport à la zone réservée par Nextcloud. */
+    background-size: 85%;
+    image-rendering: pixelated;
+  }
+
+  /* Image PNG intégrée de l’icône de dossier. */
+  & .files-list__row-icon > .folder-icon {
+    --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQ0lEQVR42mNgGDSgwdvkPzomSfP/R6sxMNGGgA040YgVY3MZhsG4XIAPoxiCzwX4XDZqAJoBz2bGkoSxRiUpmGH4AADlA4aN5BSYSwAAAABJRU5ErkJggg==");
+  }
+
+  /* Image PNG intégrée de l’icône générique de fichier. */
+  & .files-list__row-icon > .file-icon {
+    --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR42mNgoDawSm78jw0Trfnym/9YMVGGgBStvPoDA4MMSJm5n7AhhAwgaAguA4gOD1wGoBtG0ACYc5ExSQYMMxeQZQBFLsCVlIlO0rgyE0mZihQAAKehhrdkR/DdAAAAAElFTkSuQmCC");
+  }
+
+  & .files-list__row-icon > :is(.folder-icon, .file-icon) > svg {
+    /* Masque le dessin SVG natif sous l’icône pixel art. */
+    opacity: 0;
+  }
+}

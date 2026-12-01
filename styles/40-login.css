@@ -1,0 +1,31 @@
+/* Connexion : ne touche ni à la disposition du formulaire ni au logo natif. */
+&:is(#body-login) {
+  & .guest-content {
+    color: var(--ldv-ink);
+    --color-main-background: var(--ldv-panel);
+  }
+
+  /* Nextcloud affiche le formulaire dans une carte guest-box. Le footer
+   * utilise aussi ce nom : le scope guest-content l'exclut. */
+  & .guest-content :is(.guest-box, #login-form) {
+    color: var(--ldv-ink);
+  }
+
+  & .guest-content .guest-box {
+    background-color: var(--ldv-login-bg);
+    border: var(--ldv-login-border-width) solid var(--ldv-login-border);
+    border-radius: var(--ldv-login-radius);
+    padding: var(--ldv-login-padding);
+    box-shadow: var(--ldv-login-shadow);
+    -webkit-backdrop-filter: var(--ldv-login-blur);
+    backdrop-filter: var(--ldv-login-blur);
+  }
+
+  & .guest-content :is(.input-field__input, input:is([type="text"], [type="password"], [type="email"])) {
+    padding-block: var(--ldv-login-input-padding-block);
+  }
+
+  & .guest-content :is(.button-vue--primary, .button-vue--vue-primary, button[type="submit"], input[type="submit"]) {
+    padding-block: var(--ldv-login-button-padding-block);
+  }
+}

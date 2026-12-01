@@ -1,0 +1,15 @@
+/* Tableau de bord : les dimensions et l'ordre des widgets restent natifs. */
+& :is(#content, #content-vue).app-dashboard {
+  background-color: var(--ldv-dashboard-bg);
+  & #app-dashboard {
+    color: var(--ldv-ink);
+    --color-background-plain-text: var(--ldv-ink);
+    & .panel {
+      background-color: var(--ldv-dashboard-widget-bg);
+      border: var(--ldv-dashboard-widget-border-width) solid var(--ldv-dashboard-widget-border);
+      border-radius: var(--ldv-dashboard-widget-radius);
+      box-shadow: var(--ldv-dashboard-widget-shadow);
+      padding: var(--ldv-dashboard-widget-padding);
+    }
+  }
+}

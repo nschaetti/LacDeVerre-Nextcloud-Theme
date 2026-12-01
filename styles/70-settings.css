@@ -1,0 +1,35 @@
+/* Préférences personnelles et administration partagent app-settings.
+ * Les composants Vue et les formulaires historiques coexistent. */
+& :is(#content, #content-vue).app-settings {
+  background-color: var(--ldv-settings-bg);
+  & #app-content {
+    padding: var(--ldv-settings-content-padding);
+    & > .section {
+      background-color: var(--ldv-settings-section-bg);
+      border: var(--ldv-settings-section-border-width) solid var(--ldv-settings-section-border);
+      border-radius: var(--ldv-settings-section-radius);
+      margin-block-end: var(--ldv-settings-section-gap);
+      padding: var(--ldv-settings-section-padding);
+    }
+  }
+  & #app-navigation {
+    & :is(.app-navigation-personal, .app-navigation-administration) li.active > a {
+      background-color: var(--ldv-sidebar-active-bg);
+      color: var(--ldv-ink);
+    }
+    & .app-navigation-caption {
+      color: var(--ldv-muted);
+    }
+  }
+  /* Boutons historiques : ne pas modifier les actions destructrices ou les
+   * boutons d'état dont les couleurs portent une information. */
+  & :is(button, input[type="submit"], .button).primary:not(.button-vue, .error, .warning, .success, .danger) {
+    background-color: var(--ldv-button-primary-bg);
+    border-color: var(--ldv-button-primary-border);
+    color: var(--ldv-button-primary-text);
+    border-radius: var(--ldv-button-radius);
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--ldv-button-primary-hover);
+    }
+  }
+}

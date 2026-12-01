@@ -1,0 +1,271 @@
+/* BOUTONS NEXTCLOUD — applique les options de chaque variante. Les boutons
+ * d’erreur, d’avertissement et de succès gardent leurs couleurs natives.
+ */
+& .button-vue:not(.action-button, .checkbox-radio-switch, .account-menu-entry) {
+  --button-radius: var(--ldv-button-radius);
+  border-width: var(--ldv-button-border-width);
+  border-block-end-width: var(--ldv-button-border-bottom-width);
+  padding-block: var(--ldv-button-padding-block);
+  padding-inline: var(--ldv-button-padding-inline, var(--button-padding));
+  box-shadow: var(--ldv-button-shadow);
+  font-size: var(--ldv-button-font-size);
+  font-weight: var(--ldv-button-font-weight);
+  min-inline-size: var(--ldv-button-min-size, var(--button-size));
+  min-block-size: var(--ldv-button-min-size, var(--button-size));
+
+  & .button-vue__icon {
+    opacity: var(--ldv-button-icon-opacity);
+  }
+
+  /* Le composant applique déjà !important au contour de focus. */
+  &:focus-visible {
+    outline: var(--ldv-focus-width) solid var(--ldv-focus-color) !important;
+    box-shadow: var(--ldv-focus-shadow) !important;
+  }
+
+  &:is(.button-vue--icon-only, :has(.button-vue__text:empty)) {
+    padding-inline: var(--ldv-button-icon-padding-inline, var(--button-padding));
+  }
+
+  & .button-vue__wrapper {
+    gap: var(--ldv-button-gap);
+  }
+
+  &:is(.button-vue--primary, .button-vue--vue-primary) {
+    --button-fill: var(--ldv-button-primary-bg);
+    --button-label: var(--ldv-button-primary-text);
+    --button-glyph: var(--ldv-button-primary-icon);
+    --button-stroke: var(--ldv-button-primary-border);
+    --button-hover-fill: var(--ldv-button-primary-hover);
+    --button-pressed-fill: var(--ldv-button-primary-pressed);
+  }
+
+  &:is(.button-vue--secondary, .button-vue--vue-secondary) {
+    --button-fill: var(--ldv-button-secondary-bg);
+    --button-label: var(--ldv-button-secondary-text);
+    --button-glyph: var(--ldv-button-secondary-icon);
+    --button-stroke: var(--ldv-button-secondary-border);
+    --button-hover-fill: var(--ldv-button-secondary-hover);
+    --button-pressed-fill: var(--ldv-button-secondary-pressed);
+  }
+
+  &.button-vue--tertiary:not(:is(.button-vue--tertiary-on-primary, .button-vue--vue-tertiary-on-primary)) {
+    --button-fill: var(--ldv-button-tertiary-bg);
+    --button-label: var(--ldv-button-tertiary-text);
+    --button-glyph: var(--ldv-button-tertiary-icon);
+    --button-stroke: var(--ldv-button-tertiary-border);
+    --button-hover-fill: var(--ldv-button-tertiary-hover);
+    --button-pressed-fill: var(--ldv-button-tertiary-pressed);
+  }
+
+  &:is(.button-vue--tertiary-no-background, .button-vue--vue-tertiary-no-background) {
+    --button-hover-fill: var(--ldv-button-bare-hover);
+    --button-pressed-fill: var(--ldv-button-bare-pressed);
+  }
+
+  &:is(.button-vue--primary, .button-vue--vue-primary, .button-vue--secondary, .button-vue--vue-secondary, .button-vue--tertiary:not(:is(.button-vue--tertiary-on-primary, .button-vue--vue-tertiary-on-primary))) {
+    background-color: var(--button-fill);
+    border-color: var(--button-stroke);
+    color: var(--button-label);
+
+    & .button-vue__icon {
+      color: var(--button-glyph);
+    }
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--button-hover-fill);
+    }
+    &:is(:active, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--button-pressed-fill);
+    }
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ldv-button-disabled-opacity);
+  }
+}
+
+/* CHAMPS NEXTCLOUD — ajuste le composant et ses icônes sans écraser
+ * les bordures d’erreur et de succès définies par Nextcloud.
+ */
+& .input-field {
+  --input-padding-start: var(--ldv-input-padding-inline);
+  --input-padding-end: var(--ldv-input-padding-inline);
+  --input-border-radius: var(--ldv-input-radius);
+  --input-border-color: var(--ldv-input-border);
+
+  &.input-field--leading-icon {
+    --input-padding-start: var(--ldv-input-padding-icon-start);
+  }
+  &.input-field--trailing-icon {
+    --input-padding-end: var(--ldv-input-padding-icon-end);
+  }
+  &.input-field--pill {
+    --input-border-radius: var(--ldv-input-pill-radius);
+  }
+
+  & .input-field__input {
+    background-color: var(--ldv-input-bg);
+    color: var(--ldv-input-text);
+    border-width: var(--ldv-input-border-width);
+    padding-block: var(--ldv-input-padding-block);
+    box-shadow: var(--ldv-input-shadow);
+    font-size: var(--ldv-input-font-size);
+    &::placeholder {
+      color: var(--ldv-input-placeholder);
+    }
+    &:focus {
+      box-shadow: var(--ldv-input-focus-shadow);
+    }
+  }
+
+  &:not(.input-field--error, .input-field--success) .input-field__input:focus {
+    --input-border-color: var(--ldv-input-focus-border);
+    outline-color: var(--ldv-input-focus-border);
+  }
+
+  & .input-field__icon,
+  & .input-field__trailing-button .button-vue__icon {
+    color: var(--ldv-input-icon);
+  }
+}
+
+/* Champs HTML simples, notamment le renommage en ligne. */
+& :is(input:not([type]), input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="password"], [type="tel"], [type="number"]), textarea):not(.input-field__input, [contenteditable], [aria-invalid="true"], .error, .success) {
+  background-color: var(--ldv-input-bg);
+  color: var(--ldv-input-text);
+  border: var(--ldv-input-border-width) solid var(--ldv-input-border);
+  border-radius: var(--ldv-input-radius);
+  padding-block: var(--ldv-input-padding-block);
+  padding-inline: var(--ldv-input-padding-inline);
+  box-shadow: var(--ldv-input-shadow);
+  font-size: var(--ldv-input-font-size);
+  &::placeholder {
+    color: var(--ldv-input-placeholder);
+  }
+  &:focus {
+    border-color: var(--ldv-input-focus-border);
+    box-shadow: var(--ldv-input-focus-shadow);
+  }
+}
+
+/* CASES — le carré et le symbole remplacent seulement les trois glyphes
+ * natifs des cases. Le clic, le clavier et l’indicateur de chargement
+ * restent gérés par le composant Nextcloud.
+ */
+& .checkbox-content-checkbox:not(.checkbox-content--button-variant) .checkbox-content__icon:has(> :is(.checkbox-blank-outline-icon, .checkbox-marked-icon, .minus-box-icon)) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-height);
+
+  & > :is(.checkbox-blank-outline-icon, .checkbox-marked-icon, .minus-box-icon) {
+    opacity: 0;
+  }
+
+  &::before {
+    content: "";
+    grid-area: 1 / 1;
+    position: absolute;
+    box-sizing: border-box;
+    inline-size: var(--ldv-check-size);
+    block-size: var(--ldv-check-size);
+    border: var(--ldv-check-border-width) solid var(--ldv-check-border);
+    border-radius: var(--ldv-check-radius);
+    background-color: var(--ldv-check-bg);
+  }
+
+  &:has(> :is(.checkbox-marked-icon, .minus-box-icon))::before {
+    border-color: var(--ldv-check-checked-border);
+    background-color: var(--ldv-check-checked-bg);
+  }
+
+  &:has(> .checkbox-marked-icon)::after {
+    content: "";
+    position: absolute;
+    inline-size: calc(var(--ldv-check-size) * 0.52);
+    block-size: calc(var(--ldv-check-size) * 0.29);
+    border: solid var(--ldv-check-mark);
+    border-width: 0 0 var(--ldv-check-mark-width) var(--ldv-check-mark-width);
+    transform: translateY(-12%) rotate(-45deg);
+  }
+
+  &:has(> .minus-box-icon)::after {
+    content: "";
+    position: absolute;
+    inline-size: calc(var(--ldv-check-size) * 0.52);
+    block-size: var(--ldv-check-mark-width);
+    background-color: var(--ldv-check-mark);
+  }
+}
+
+/* MENUS D’ACTIONS — NcActions est monté ailleurs dans le DOM. */
+& .v-popper__popper:is(.action-item__popper, .v-popper--theme-dropdown, .v-popper--theme-menu) {
+  & .v-popper__wrapper {
+    border-radius: var(--ldv-menu-radius);
+  }
+
+  & .v-popper__inner {
+    background-color: var(--ldv-menu);
+    border: var(--ldv-menu-border-width) solid var(--ldv-menu-border);
+    border-radius: var(--ldv-menu-radius);
+    padding: var(--ldv-menu-padding);
+    box-shadow: var(--ldv-menu-shadow);
+    -webkit-backdrop-filter: var(--ldv-menu-blur);
+    backdrop-filter: var(--ldv-menu-blur);
+  }
+
+  & .action-button {
+    background-color: var(--ldv-menu-item-bg);
+    color: var(--ldv-menu-item-text);
+    padding: var(--ldv-menu-item-padding);
+    border-radius: var(--ldv-menu-item-radius);
+
+    &:is(:hover, :focus-visible) {
+      background-color: var(--ldv-menu-item-hover);
+    }
+    & .action-button__icon {
+      color: var(--ldv-menu-item-icon);
+    }
+  }
+}
+
+/* MENU DU PROFIL — NcHeaderMenu, distinct des menus … et Nouveau. */
+& #header-menu-user-menu {
+  background-color: var(--ldv-profile-bg);
+  border: var(--ldv-profile-border-width) solid var(--ldv-profile-border);
+  border-radius: var(--ldv-profile-radius);
+  /* Le composant AccountMenu impose padding: 0 !important. */
+  padding: var(--ldv-profile-padding) !important;
+  filter: none;
+  box-shadow: var(--ldv-profile-shadow);
+  -webkit-backdrop-filter: var(--ldv-profile-blur);
+  backdrop-filter: var(--ldv-profile-blur);
+
+  & .account-menu__list {
+    padding: var(--ldv-profile-list-padding);
+    gap: var(--ldv-profile-list-gap);
+  }
+
+  & .list-item {
+    background-color: var(--ldv-profile-item-bg);
+    color: var(--ldv-profile-item-text);
+    padding: var(--ldv-profile-item-padding);
+    border-radius: var(--ldv-profile-item-radius);
+
+    &:is(:hover, :focus-within) {
+      background-color: var(--ldv-profile-item-hover);
+    }
+    & .material-design-icon {
+      color: var(--ldv-profile-item-icon);
+    }
+    & img.account-menu-entry__icon {
+      opacity: var(--ldv-profile-item-image-opacity);
+      filter: var(--ldv-profile-item-image-filter);
+    }
+  }
+}
+
+& #user-menu .header-menu__caret {
+  border-bottom-color: var(--ldv-profile-bg);
+}

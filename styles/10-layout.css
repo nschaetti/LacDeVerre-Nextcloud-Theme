@@ -1,0 +1,112 @@
+/* Calque du wallpaper flouté sous le panneau. Il évite de dépendre de backdrop-filter pour le grand panneau. */
+&:is(#body-user):has(:is(#content, #content-vue):is(.app-files, .app-dashboard, .app-calendar, .app-settings))::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Récupère le wallpaper ou la couleur de fond sélectionnés dans les paramètres Nextcloud. */
+  background: inherit;
+  filter: var(--ldv-blur);
+  /* Découpe le flou aux dimensions du panneau pour garder le fond net dans les marges. */
+  clip-path: inset(var(--ldv-panel-top) var(--ldv-panel-edge) var(--ldv-panel-edge) round var(--ldv-panel-radius));
+}
+
+/* Barre supérieure de Nextcloud sur la largeur de la page. */
+&:is(#body-user) #header {
+  background-color: var(--ldv-header);
+  border-block-end: var(--ldv-border-header-width) solid var(--ldv-border-header);
+  padding-inline: var(--ldv-header-padding-inline);
+
+  /* Le filtre de la barre vit sur son propre calque pour laisser le menu
+   * de profil flouter le contenu situé derrière lui.
+   */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-backdrop-filter: var(--ldv-header-blur);
+    backdrop-filter: var(--ldv-header-blur);
+  }
+}
+
+/* Contour et teinte du grand panneau des applications. */
+& :is(#content, #content-vue):is(.app-files, .app-calendar, .app-settings, .app-dashboard) {
+  background-color: var(--ldv-glass);
+  border: var(--ldv-border-panel-width) solid var(--ldv-border-panel);
+
+  /* Navigation à gauche, avec un séparateur du côté des fichiers. */
+  & :is(#app-navigation, #app-navigation-vue) {
+    background-color: var(--ldv-lake);
+    border-inline-end: var(--ldv-border-sidebar-width) solid var(--ldv-border-sidebar);
+    padding: var(--ldv-sidebar-padding);
+
+    & .input-field {
+      --input-border-color: var(--ldv-sidebar-input-border);
+
+      & .input-field__input {
+        background-color: var(--ldv-sidebar-input-bg);
+      }
+    }
+
+    & .app-navigation-entry-link {
+      padding-inline: var(--ldv-sidebar-link-padding-inline);
+    }
+
+    & .app-navigation-entry-icon {
+      color: var(--ldv-sidebar-link-icon);
+    }
+  }
+
+  /* La zone centrale laisse apparaître le verre du panneau sous la liste. */
+  & :is(#app-content, #app-content-vue) {
+    background-color: transparent;
+    padding-block: var(--ldv-main-padding-block);
+    padding-inline: var(--ldv-main-padding-inline-compact);
+  }
+}
+
+/* Mise en page bureau. À 1024 px et en dessous, Nextcloud garde sa disposition compacte. */
+@media (width > 1024px) {
+  --ldv-panel-top: calc(var(--header-height) + var(--ldv-inset));
+  --ldv-panel-edge: var(--ldv-inset);
+  /* Arrondi du panneau sur bureau. La découpe du flou suit le même rayon. */
+  --ldv-panel-radius: var(--ldv-desktop-radius);
+
+  & :is(#content, #content-vue):is(.app-files, .app-calendar, .app-settings, .app-dashboard) {
+    margin: 0;
+    inset-inline: var(--ldv-panel-edge);
+    top: var(--ldv-panel-top);
+    bottom: var(--ldv-panel-edge);
+    width: auto;
+    height: auto;
+    border-radius: var(--ldv-panel-radius);
+    /* Ombre du panneau. 24px règle le décalage vertical, 56px le rayon du flou. */
+    box-shadow: var(--ldv-panel-shadow);
+
+    /* Calque externe de la navigation. Sa transparence laisse apparaître le verre du panneau. */
+    & .files-navigation.app-navigation {
+      background-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    & :is(#app-navigation, #app-navigation-vue) {
+      background-color: var(--ldv-pane);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    &:is(.app-files) #app-navigation-vue {
+      /* Largeur maximale de la navigation sur bureau, entre 226 et 254 px selon la fenêtre. */
+      --app-navigation-max-width: var(--ldv-sidebar-width);
+    }
+
+    &:is(.app-files) :is(#app-content, #app-content-vue) {
+      /* Espace horizontal à l’intérieur de la liste sur bureau, entre 8 et 18 px. */
+      padding-inline: var(--ldv-main-padding-inline);
+    }
+  }
+}

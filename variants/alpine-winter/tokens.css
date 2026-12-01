@@ -1,0 +1,254 @@
+/* Alpine Winter — variables communes et spécifiques.
+ * Les trois composantes RGB sont séparées par des espaces dans rgb().
+ * Un alpha de 0% est transparent, 100% est opaque.
+ * Les variables sont assemblées par theme.py ; ne pas ajouter de :root ici.
+ */
+/* Texte principal de Nextcloud, y compris les libellés de sélection. */
+--ldv-ink: #eef2f8;
+/* Texte secondaire, par exemple les dates et les métadonnées. */
+--ldv-muted: #b7c2d4;
+/* Fond solide de la barre latérale en affichage compact. Sert aussi en transparence réduite. */
+--ldv-lake: #151d2b;
+/* Fond solide de référence des composants Nextcloud. Remplace le verre en transparence réduite. */
+--ldv-panel: #0f1a2c;
+/* Teinte du grand panneau. Baisse le pourcentage pour voir davantage le wallpaper. */
+--ldv-glass: rgb(15 26 44 / 95%);
+/* Teinte ajoutée à la navigation latérale sur bureau, par-dessus le verre du panneau. */
+--ldv-pane: rgb(10 16 30 / 40%);
+/* Teinte et opacité de la barre supérieure sur toute la largeur de la page. */
+--ldv-header: rgb(10 18 34 / 0%);
+/* Fond des menus déroulants. Une opacité élevée facilite la lecture. */
+--ldv-menu: var(--ldv-panel);
+/* Fond de la ligne des titres de colonnes, comme Nom, Taille et Modifié. */
+--ldv-table-head: rgb(15 26 44 / 30%);
+/* Rayon du flou du wallpaper sous le panneau. Sert aussi au flou des menus. */
+--ldv-blur: blur(10px);
+/* Rayon du flou derrière la barre supérieure, indépendant du grand panneau. */
+--ldv-header-blur: none;
+/* Couleur de repli pour les traits. Les réglages par zone sont plus bas. */
+--ldv-line: rgb(37 41 60 / 30%);
+/* Accent de référence pour les boutons, les cases, les liens et le focus clavier. */
+--ldv-ice: rgb(172 182 222 / 70%);
+/* Fond de l’entrée active dans la navigation et des lignes actives de la liste. */
+--ldv-selection: rgb(44 51 69 / 100%);
+/* Couleur de l’étoile des favoris. Le dessin des icônes de dossiers est défini plus bas. */
+--ldv-amber: rgb(217 184 189 / 100%);
+/* Espace sur bureau autour du panneau, y compris entre la barre supérieure et le panneau. */
+--ldv-inset: 40px;
+/* Position du haut du panneau en affichage compact, calée sous la barre supérieure. */
+--ldv-panel-top: var(--header-height);
+/* Marges natives de Nextcloud en affichage compact, reprises par le calque flouté. */
+--ldv-panel-edge: var(--body-container-margin);
+/* Arrondi natif du panneau en affichage compact. */
+--ldv-panel-radius: var(--body-container-radius);
+
+/* BORDURES — couleur (avec alpha), puis largeur. 0px masque le trait. */
+--ldv-border-header: var(--ldv-line);
+--ldv-border-panel: rgb(18 27 45 / 80%);
+--ldv-border-sidebar: var(--ldv-line);
+--ldv-border-toolbar: var(--ldv-line);
+--ldv-border-table-head: var(--ldv-line);
+--ldv-border-table-row: var(--ldv-line);
+--ldv-border-table-footer: var(--ldv-line);
+--ldv-border-header-width: 0px;
+--ldv-border-panel-width: 1px;
+--ldv-border-sidebar-width: 1px;
+--ldv-border-toolbar-width: 1px;
+--ldv-border-table-head-width: 1px;
+--ldv-border-table-row-width: 1px;
+--ldv-border-table-footer-width: 1px;
+
+/* ESPACEMENTS — block = haut/bas, inline = gauche/droite en français.
+ * Les lignes de la liste ont une hauteur calculée par Nextcloud. Leur
+ * padding vertical doit rester assez petit pour laisser tenir le texte.
+ */
+--ldv-header-padding-inline: 0px;
+--ldv-sidebar-padding: 0px;
+--ldv-sidebar-active-bg: var(--ldv-selection);
+--ldv-sidebar-link-icon: var(--ldv-ink);
+--ldv-sidebar-link-padding-inline: 8px;
+--ldv-main-padding-inline: clamp(8px, 1.15vw, 18px);
+--ldv-main-padding-inline-compact: 0px;
+--ldv-main-padding-block: 0px;
+--ldv-toolbar-padding-block: 4px 8px;
+--ldv-toolbar-padding-inline: 0px;
+--ldv-toolbar-gap: var(--default-grid-baseline);
+--ldv-table-head-padding: 0px;
+--ldv-table-footer-padding: 0px;
+--ldv-table-cell-padding-block: 0px;
+--ldv-table-cell-padding-inline: 0px;
+--ldv-table-grid-padding: 16px;
+--ldv-filter-padding-block: calc(var(--default-grid-baseline, 4px) / 2);
+--ldv-footer-bg: var(--ldv-panel);
+--ldv-panel-shadow: 0 24px 56px rgb(5 11 24 / 44%);
+
+/* BOUTONS — primaire (Nouveau), secondaire (avec fond), discret
+ * (actions de la barre d’outils). Les suffixes bg/text/icon/border
+ * règlent le fond, le libellé, le pictogramme et le contour séparément.
+ */
+--ldv-button-primary-bg: rgb(34 42 63);
+--ldv-button-primary-text: var(--ldv-ink);
+--ldv-button-primary-icon: var(--ldv-button-primary-text);
+--ldv-button-primary-border: rgb(53 61 83);
+--ldv-button-primary-hover: #3a4a64; /* Texte clair lisible au survol. */
+--ldv-button-primary-pressed: var(--ldv-button-primary-bg);
+--ldv-button-secondary-bg: var(--ldv-selection);
+--ldv-button-secondary-text: var(--ldv-ink);
+--ldv-button-secondary-icon: var(--ldv-button-secondary-text);
+--ldv-button-secondary-border: #3a4a64;
+--ldv-button-secondary-hover: #3a4a64;
+--ldv-button-secondary-pressed: var(--ldv-button-secondary-bg);
+--ldv-button-tertiary-bg: transparent;
+--ldv-button-tertiary-text: var(--ldv-ink);
+--ldv-button-tertiary-icon: var(--ldv-button-tertiary-text);
+--ldv-button-tertiary-border: transparent;
+--ldv-button-tertiary-hover: #252f40;
+--ldv-button-tertiary-pressed: var(--ldv-button-tertiary-hover);
+/* Boutons discrets sans fond au survol, dont les déclencheurs de la barre supérieure. */
+--ldv-button-bare-hover: transparent;
+--ldv-button-bare-pressed: transparent;
+/* Géométrie commune. Les deux valeurs de padding-block donnent haut, puis bas. */
+--ldv-button-radius: var(--border-radius-element);
+--ldv-button-border-width: 1px;
+--ldv-button-border-bottom-width: 1px;
+--ldv-button-padding-block: 1px 0px;
+/* initial garde le padding calculé par Nextcloud. Saisis 8px 14px pour le remplacer. */
+--ldv-button-padding-inline: initial;
+--ldv-button-icon-padding-inline: initial;
+--ldv-button-gap: 0px;
+/* initial conserve la taille minimale de la variante Nextcloud. */
+--ldv-button-min-size: initial;
+--ldv-button-icon-opacity: 1;
+--ldv-button-shadow: none;
+--ldv-button-font-size: var(--default-font-size);
+--ldv-button-font-weight: bold;
+--ldv-button-disabled-opacity: 0.5;
+/* Contour de focus clavier des boutons et des menus. */
+--ldv-focus-color: var(--ldv-ice);
+--ldv-focus-width: 2px;
+--ldv-focus-shadow: 0 0 0 4px var(--ldv-panel);
+
+/* CASES À COCHER — le cadre, le remplissage et le symbole sont indépendants. */
+--ldv-check-border: var(--ldv-ice);
+--ldv-check-bg: transparent;
+--ldv-check-checked-border: var(--ldv-ice);
+--ldv-check-checked-bg: var(--ldv-ice);
+--ldv-check-mark: var(--ldv-panel);
+--ldv-check-size: 18px;
+--ldv-check-border-width: 2px;
+--ldv-check-radius: 2px;
+--ldv-check-mark-width: 2px;
+
+/* CHAMPS — recherche, saisie et renommage. Les valeurs *-icon-end et
+ * *-icon-start réservent de la place pour l’icône ou le bouton Effacer.
+ */
+--ldv-input-bg: var(--ldv-panel);
+/* Le champ latéral peut garder sa propre teinte et son contour. */
+--ldv-sidebar-input-bg: var(--ldv-input-bg);
+--ldv-sidebar-input-border: var(--ldv-input-border);
+--ldv-input-text: var(--ldv-ink);
+--ldv-input-placeholder: var(--ldv-muted);
+--ldv-input-icon: var(--ldv-ink);
+--ldv-input-border: #718ca7;
+--ldv-input-focus-border: var(--ldv-ice); /* Une couleur, pas une bordure complète. */
+--ldv-input-radius: var(--border-radius-element);
+--ldv-input-pill-radius: var(--border-radius-pill);
+--ldv-input-border-width: var(--border-width-input, 1px);
+--ldv-input-padding-block: 0px;
+--ldv-input-padding-inline: var(--ldv-input-radius);
+--ldv-input-padding-icon-start: calc(var(--default-clickable-area) - var(--default-grid-baseline));
+--ldv-input-padding-icon-end: var(--ldv-input-padding-icon-start);
+--ldv-input-shadow: none;
+--ldv-input-focus-shadow: none;
+--ldv-input-font-size: var(--default-font-size);
+
+/* MENUS FLOTTANTS — bouton … d’un fichier, Nouveau et autres actions. */
+--ldv-menu-border: var(--ldv-line);
+--ldv-menu-border-width: 1px;
+--ldv-menu-radius: var(--border-radius-element);
+--ldv-menu-padding: 4px;
+--ldv-menu-shadow: 4px 5px 29px 5px rgba(0, 0, 0, 0.35);
+--ldv-menu-blur: var(--ldv-blur);
+--ldv-menu-item-bg: transparent;
+--ldv-menu-item-hover: #252f40;
+--ldv-menu-item-text: var(--ldv-ink);
+--ldv-menu-item-icon: var(--ldv-menu-item-text);
+--ldv-menu-item-padding: 0px 8px;
+--ldv-menu-item-radius: var(--border-radius-element);
+
+/* MENU DU PROFIL — celui ouvert par l’avatar en haut à droite.
+ * Le padding extérieur encadre tout le menu. list-padding règle
+ * le retrait de la liste, item-padding celui de chaque entrée.
+ */
+--ldv-profile-bg: rgb(14 17 21 / 80%);
+--ldv-profile-border: var(--ldv-line);
+--ldv-profile-border-width: 1px;
+--ldv-profile-radius: var(--border-radius-element);
+--ldv-profile-padding: 10px;
+--ldv-profile-list-padding: 8px;
+--ldv-profile-list-gap: 0px;
+--ldv-profile-shadow: 0 4px 14px rgb(0 0 0 / 55%);
+--ldv-profile-blur: blur(15px);
+--ldv-profile-item-bg: transparent;
+--ldv-profile-item-hover: var(--ldv-menu-item-hover);
+--ldv-profile-item-text: var(--ldv-ink);
+--ldv-profile-item-icon: var(--ldv-profile-item-text);
+/* Les images d’icône utilisent un filtre CSS et une opacité. Les SVG suivent item-icon. */
+--ldv-profile-item-image-opacity: 1;
+--ldv-profile-item-image-filter: var(--background-invert-if-dark);
+--ldv-profile-item-padding: 0px 12px;
+--ldv-profile-item-radius: var(--border-radius-element);
+
+/* PALETTE NEXTCLOUD — valeurs RGB synchronisées avec les couleurs solides. */
+--ldv-panel-rgb: 15, 26, 44;
+--ldv-panel-translucent: rgb(15 26 44 / 97%);
+--ldv-ice-rgb: 172, 182, 222;
+--ldv-hover: #252f40;
+--ldv-raised: #2b3545;
+--ldv-raised-strong: #354158;
+--ldv-border-strong: #496078;
+--ldv-border-contrast: #718ca7;
+--ldv-accent-text: #0b2335;
+--ldv-accent-hover: #c9dbf9;
+--ldv-selection-hover: #3a4a64;
+--ldv-desktop-radius: 16px;
+--ldv-sidebar-width: clamp(226px, 19vw, 254px);
+
+/* CONNEXION — la carte est indépendante du panneau des applications. */
+--ldv-login-bg: rgb(15 26 44 / 88%);
+--ldv-login-border: var(--ldv-border-panel);
+--ldv-login-border-width: 1px;
+--ldv-login-radius: 16px;
+--ldv-login-padding: 24px;
+--ldv-login-shadow: var(--ldv-panel-shadow);
+--ldv-login-blur: var(--ldv-blur);
+--ldv-login-input-padding-block: 8px;
+--ldv-login-button-padding-block: 8px;
+
+/* ACCUEIL — panneau et widgets, indépendants du fond Fichiers. */
+--ldv-dashboard-bg: var(--ldv-glass);
+--ldv-dashboard-widget-bg: rgb(21 29 43 / 85%);
+--ldv-dashboard-widget-border: var(--ldv-border-panel);
+--ldv-dashboard-widget-border-width: 1px;
+--ldv-dashboard-widget-radius: 12px;
+--ldv-dashboard-widget-padding: 12px;
+--ldv-dashboard-widget-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+
+/* AGENDA — ne remplace pas la couleur choisie pour chaque calendrier. */
+--ldv-calendar-bg: var(--ldv-glass);
+--ldv-calendar-grid-line: var(--ldv-border-strong);
+--ldv-calendar-today-bg: rgb(172 182 222 / 12%);
+--ldv-calendar-offhours-bg: rgb(10 16 30 / 20%);
+--ldv-calendar-now: #e6a3a7;
+--ldv-calendar-heading-bg: var(--ldv-table-head);
+--ldv-calendar-event-radius: 4px;
+
+/* PRÉFÉRENCES / ADMINISTRATION — sections et navigation historique. */
+--ldv-settings-bg: var(--ldv-glass);
+--ldv-settings-section-bg: rgb(21 29 43 / 60%);
+--ldv-settings-section-border: var(--ldv-border-panel);
+--ldv-settings-section-border-width: 1px;
+--ldv-settings-section-radius: 12px;
+--ldv-settings-section-padding: 20px;
+--ldv-settings-section-gap: 12px;
+--ldv-settings-content-padding: clamp(12px, 2vw, 28px);
