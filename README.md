@@ -1,6 +1,13 @@
-# Lac de Verre — Alpine Winter
+# Lac de Verre
 
-A glass-inspired, dark, customizable Nextcloud theme. This update targets Nextcloud 33 and the Custom CSS app (`theming_customcss`). No Nextcloud source file is patched.
+A glass-inspired customizable Nextcloud theme with light and dark variants. This update targets Nextcloud 33 and the Custom CSS app (`theming_customcss`). No Nextcloud source file is patched.
+
+## Variants
+
+| Variant | Appearance | ID |
+| --- | --- | --- |
+| Alpine Winter | Dark, blue-grey glass and pixel-art file icons | `alpine-winter` |
+| Apalache Spring | Light, pale sage glass, floating dashboard cards and native icons | `apalache-spring` |
 
 ## Install or update
 
@@ -12,6 +19,7 @@ From the repository root, with Python 3 and permission to run Nextcloud's `occ`:
 
 # Non-interactive installation or variant switch
 ./install.py --docker nextcloud --variant alpine-winter
+./install.py --docker nextcloud --variant apalache-spring
 
 # List all available variants (no server needed)
 ./install.py --list-variants
@@ -44,7 +52,7 @@ If the stylesheet prevents access to the interface, use the uninstall command fr
 - **Personal settings and administration**: section cards, legacy navigation and forms.
 - Shared header, buttons, checkboxes, inputs and profile/action menus on supported screens.
 
-The theme is intentionally scoped to the listed screens; unrelated apps retain their native appearance. High-contrast modes bypass the theme; reduced transparency disables blur and uses opaque surfaces. The theme is dark regardless of the ordinary light/dark preference. Nextcloud still manages the wallpaper: use the existing `wallpaper.webp` or choose your own in the appearance settings. The login background is also managed natively and can differ from an authenticated user's wallpaper.
+The theme is intentionally scoped to the listed screens; unrelated apps retain their native appearance. High-contrast modes bypass the theme; reduced transparency disables blur and uses opaque surfaces. The selected variant determines the palette on supported screens regardless of the ordinary light/dark preference. Variant-local wallpaper overrides the native wallpaper only within the theme scope. Removing the theme restores native appearance settings. The root wallpaper is unchanged.
 
 ## Project structure
 
@@ -81,7 +89,7 @@ cp -r variants/alpine-winter variants/my-variant
 
 Edit `variants/my-variant/variant.json` to change its display name, then edit `tokens.css`. The variant id is its folder name. It will automatically appear in the installation menu. If the variant needs its own extra rules, add `overrides.css` inside that directory using `&` as the shared body selector. Accessibility rules are applied last.
 
-Keep `--ldv-panel-rgb` and `--ldv-ice-rgb` synchronized with their corresponding colors. The tokens have comments in French. The wallpaper remains external to CSS so images are not embedded in the database configuration.
+Keep `--ldv-panel-rgb` and `--ldv-ice-rgb` synchronized with their corresponding colors. The tokens have comments in French. Optional variant assets are embedded by the compiler, without external requests.
 
 Preview a variant using Stylus or Nextcloud Custom CSS by generating a single file:
 
@@ -96,10 +104,49 @@ python3 theme.py --variant alpine-winter --output lac-de-verre.css
 python3 -m unittest discover -s tests -v
 ```
 
+## Icons, fonts and wallpaper
+
+```text
+variants/apalache-spring/
+├── variant.json
+├── tokens.css
+├── overrides.css
+├── wallpaper.webp           # optional; supplied separately
+├── icons/
+│   ├── folder.svg
+│   ├── file.svg
+│   ├── app-files.svg
+│   └── app-calendar.svg
+└── fonts/
+    ├── regular.woff2
+    └── bold.woff2
+```
+
+Set `--ldv-font-family` to use system fonts; bundled WOFF2 files are optional.
+Use `fonts/variable.woff2` for a variable font or the regular/bold pair. The
+installer embeds recognized icons, fonts and wallpaper files automatically.
+Additional scoped CSS may reference `url("asset:icons/custom.svg")`. Missing
+icons retain the native or existing variant appearance. Apalache Spring uses
+a green/blue gradient until its photographic wallpaper is placed in the
+variant folder.
+
+Large stylesheets are passed to OCC via `config:import /dev/stdin` instead of
+command-line arguments; the installer imports only the Custom CSS app setting
+and verifies it. This assumes Linux/POSIX with /dev/stdin and an OCC wrapper
+forwarding stdin. Limit each asset to 2 MiB and the combined CSS to 4 MiB.
+Prefer small WebP, SVG and WOFF2 files; verify database and app limits on your
+instance. Data URLs work with Nextcloud's default CSP for images and fonts;
+custom policies may differ. No global wallpaper/logo configuration is changed.
+
+```bash
+python3 theme.py --variant apalache-spring --output apalache-spring.css
+./install.py --docker nextcloud --variant apalache-spring
+```
+
 ## Compatibility and testing
 
 The source is designed for modern Firefox/Chromium with CSS nesting and `:has()`. The login, dashboard and settings selectors were checked against Nextcloud 33 source. Calendar uses FullCalendar CSS variables and should be checked against your installed Calendar version. The automated tests cover variant discovery/selection, assembly, migration, idempotent replacement and uninstallation; they do not replace visual tests on a real instance.
 
 For first installation, verify login in a private browser window, Dashboard widgets, Calendar month/week/day, preferences and administration, then Files in list/grid modes. Check compact screens and high-contrast settings. No live Nextcloud instance was available to visually validate this update.
 
-The existing repository license and wallpaper are unchanged by this update.
+The existing license and root wallpaper are unchanged. The generated spring photographic wallpaper is provided separately.

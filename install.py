@@ -56,9 +56,11 @@ def occ_command(args):
     return command
 
 
-def run_occ(command, *arguments):
+def run_occ(command, *arguments, input_text=None):
+    if input_text is not None and command[:2] == ['docker', 'exec']:
+        command = [*command[:2], '-i', *command[2:]]
     result = subprocess.run([*command, '--no-interaction', *arguments], text=True,
-                            stdout=subprocess.PIPE, check=False)
+                            input=input_text, stdout=subprocess.PIPE, check=False)
     if result.returncode:
         raise RuntimeError(f'occ {arguments[0]} failed (exit {result.returncode})')
     return result.stdout
@@ -69,6 +71,17 @@ def read_config(command, key):
     if not isinstance(value, str):
         raise ValueError(f'Unexpected value for {APP}/{key}')
     return value
+
+
+def write_stylesheet(command, css):
+    """Stream large asset bundles instead of exceeding OS argument limits."""
+    if len(css.encode('utf-8')) <= 120_000:
+        run_occ(command, 'config:app:set', APP, 'customcss', f'--value={css}')
+    else:
+        payload = json.dumps({'apps': {APP: {'customcss': css}}})
+        run_occ(command, 'config:import', '/dev/stdin', input_text=payload)
+    if read_config(command, 'customcss') != css:
+        raise RuntimeError('The saved stylesheet differs from the generated stylesheet')
 
 
 def update_stylesheet(current, theme):
@@ -131,9 +144,9 @@ def main(argv=None):
     current = read_config(command, 'customcss')
     selected = choose_variant(args.variant, current) if args.action == 'install' else None
     updated = update_stylesheet(current, render(selected) if selected else None)
-    # Linux limits individual argv entries to about 128 KiB.
-    if len(updated.encode('utf-8')) > 120_000:
-        raise ValueError('Combined stylesheet is too large for occ config:app:set')
+    # Keep the database-backed Custom CSS response reasonably small.
+    if len(updated.encode('utf-8')) > 4 * 1024 * 1024:
+        raise ValueError('Combined stylesheet exceeds 4 MiB; optimize wallpaper, icons or fonts')
     if selected:
         apps = json.loads(run_occ(command, 'app:list', '--output=json'))
         if APP not in apps['enabled']:
@@ -142,7 +155,7 @@ def main(argv=None):
     if updated != current:
         if read_config(command, 'customcss') != current:
             raise RuntimeError('Custom CSS changed while the installer was running. Retry the command.')
-        run_occ(command, 'config:app:set', APP, 'customcss', f'--value={updated}')
+        write_stylesheet(command, updated)
     # Refresh the 24-hour stylesheet cache, even when retrying after a partial write.
     if updated != current or selected or read_config(command, 'enabled') != '':
         cache_version = sha256(updated.encode('utf-8')).hexdigest()[:16]

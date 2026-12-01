@@ -40,9 +40,11 @@
 --color-primary-text-on-default: var(--ldv-ice);
 --color-favorite: var(--ldv-amber);
 /* Filtres des icônes natives selon le fond. Le fond d’écran lui-même est réglé dans Nextcloud. */
---background-invert-if-dark: invert(100%);
---background-invert-if-bright: none;
+--background-invert-if-dark: var(--ldv-invert-if-dark, invert(100%));
+--background-invert-if-bright: var(--ldv-invert-if-bright, none);
 
 color: var(--ldv-ink);
-/* Demande des contrôles natifs sombres au navigateur, par exemple certaines barres de défilement. */
-color-scheme: dark;
+/* Typographie et apparence des contrôles natifs propres à la variante. */
+--font-face: var(--ldv-bundled-font, var(--ldv-font-family, system-ui, sans-serif));
+font-family: var(--font-face);
+color-scheme: var(--ldv-color-scheme, dark);

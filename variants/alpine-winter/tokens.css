@@ -3,6 +3,14 @@
  * Un alpha de 0% est transparent, 100% est opaque.
  * Les variables sont assemblées par theme.py ; ne pas ajouter de :root ici.
  */
+/* TYPOGRAPHIE — famille, mode des contrôles natifs et taille des pictogrammes. */
+--ldv-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Oxygen-Sans, Cantarell, Ubuntu, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+--ldv-color-scheme: dark;
+--ldv-invert-if-dark: invert(100%);
+--ldv-invert-if-bright: none;
+--ldv-file-icon-size: 85%;
+--ldv-app-icon-size: contain;
+
 /* Texte principal de Nextcloud, y compris les libellés de sélection. */
 --ldv-ink: #eef2f8;
 /* Texte secondaire, par exemple les dates et les métadonnées. */

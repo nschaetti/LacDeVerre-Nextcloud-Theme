@@ -7,6 +7,14 @@
      * Un alpha de 0% est transparent, 100% est opaque.
      * Les variables sont assemblées par theme.py ; ne pas ajouter de :root ici.
      */
+    /* TYPOGRAPHIE — famille, mode des contrôles natifs et taille des pictogrammes. */
+    --ldv-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Oxygen-Sans, Cantarell, Ubuntu, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+    --ldv-color-scheme: dark;
+    --ldv-invert-if-dark: invert(100%);
+    --ldv-invert-if-bright: none;
+    --ldv-file-icon-size: 85%;
+    --ldv-app-icon-size: contain;
+
     /* Texte principal de Nextcloud, y compris les libellés de sélection. */
     --ldv-ink: #eef2f8;
     /* Texte secondaire, par exemple les dates et les métadonnées. */
@@ -300,12 +308,14 @@
     --color-primary-text-on-default: var(--ldv-ice);
     --color-favorite: var(--ldv-amber);
     /* Filtres des icônes natives selon le fond. Le fond d’écran lui-même est réglé dans Nextcloud. */
-    --background-invert-if-dark: invert(100%);
-    --background-invert-if-bright: none;
+    --background-invert-if-dark: var(--ldv-invert-if-dark, invert(100%));
+    --background-invert-if-bright: var(--ldv-invert-if-bright, none);
 
     color: var(--ldv-ink);
-    /* Demande des contrôles natifs sombres au navigateur, par exemple certaines barres de défilement. */
-    color-scheme: dark;
+    /* Typographie et apparence des contrôles natifs propres à la variante. */
+    --font-face: var(--ldv-bundled-font, var(--ldv-font-family, system-ui, sans-serif));
+    font-family: var(--font-face);
+    color-scheme: var(--ldv-color-scheme, dark);
 
     /* styles/10-layout.css */
     /* Calque du wallpaper flouté sous le panneau. Il évite de dépendre de backdrop-filter pour le grand panneau. */
@@ -755,31 +765,6 @@
       & :is(.files-list__row, .files-list__row-icon) .favorite-marker-icon {
         color: var(--ldv-amber);
       }
-
-      /* Icônes pixel art de base. Les miniatures, les badges et l’icône de dossier ouvert restent gérés par Nextcloud. */
-      & .files-list__row-icon > :is(.folder-icon, .file-icon) {
-        background-image: var(--ldv-pixel-icon);
-        background-position: center;
-        background-repeat: no-repeat;
-        /* Taille de l’icône pixel art par rapport à la zone réservée par Nextcloud. */
-        background-size: 85%;
-        image-rendering: pixelated;
-      }
-
-      /* Image PNG intégrée de l’icône de dossier. */
-      & .files-list__row-icon > .folder-icon {
-        --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQ0lEQVR42mNgGDSgwdvkPzomSfP/R6sxMNGGgA040YgVY3MZhsG4XIAPoxiCzwX4XDZqAJoBz2bGkoSxRiUpmGH4AADlA4aN5BSYSwAAAABJRU5ErkJggg==");
-      }
-
-      /* Image PNG intégrée de l’icône générique de fichier. */
-      & .files-list__row-icon > .file-icon {
-        --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR42mNgoDawSm78jw0Trfnym/9YMVGGgBStvPoDA4MMSJm5n7AhhAwgaAguA4gOD1wGoBtG0ACYc5ExSQYMMxeQZQBFLsCVlIlO0rgyE0mZihQAAKehhrdkR/DdAAAAAElFTkSuQmCC");
-      }
-
-      & .files-list__row-icon > :is(.folder-icon, .file-icon) > svg {
-        /* Masque le dessin SVG natif sous l’icône pixel art. */
-        opacity: 0;
-      }
     }
 
     /* styles/40-login.css */
@@ -893,6 +878,35 @@
         &:hover:not(:disabled, [aria-disabled="true"]) {
           background-color: var(--ldv-button-primary-hover);
         }
+      }
+    }
+
+    /* variants/alpine-winter/overrides.css */
+    /* Les icônes pixel art restent propres à Alpine Winter. */
+    & :is(#content, #content-vue).app-files {
+      /* Icônes pixel art de base. Les miniatures, les badges et l’icône de dossier ouvert restent gérés par Nextcloud. */
+      & .files-list__row-icon > :is(.folder-icon, .file-icon) {
+        background-image: var(--ldv-pixel-icon);
+        background-position: center;
+        background-repeat: no-repeat;
+        /* Taille de l’icône pixel art par rapport à la zone réservée par Nextcloud. */
+        background-size: var(--ldv-file-icon-size, 85%);
+        image-rendering: pixelated;
+      }
+
+      /* Image PNG intégrée de l’icône de dossier. */
+      & .files-list__row-icon > .folder-icon {
+        --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQ0lEQVR42mNgGDSgwdvkPzomSfP/R6sxMNGGgA040YgVY3MZhsG4XIAPoxiCzwX4XDZqAJoBz2bGkoSxRiUpmGH4AADlA4aN5BSYSwAAAABJRU5ErkJggg==");
+      }
+
+      /* Image PNG intégrée de l’icône générique de fichier. */
+      & .files-list__row-icon > .file-icon {
+        --ldv-pixel-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR42mNgoDawSm78jw0Trfnym/9YMVGGgBStvPoDA4MMSJm5n7AhhAwgaAguA4gOD1wGoBtG0ACYc5ExSQYMMxeQZQBFLsCVlIlO0rgyE0mZihQAAKehhrdkR/DdAAAAAElFTkSuQmCC");
+      }
+
+      & .files-list__row-icon > :is(.folder-icon, .file-icon) > svg {
+        /* Masque le dessin SVG natif sous l’icône pixel art. */
+        opacity: 0;
       }
     }
 

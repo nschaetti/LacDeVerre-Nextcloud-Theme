@@ -6,7 +6,7 @@ import shutil
 import json
 
 import theme
-from install import BEGIN, END, BLOCK, choose_variant, update_stylesheet, parse_args
+from install import BEGIN, END, BLOCK, choose_variant, update_stylesheet, parse_args, write_stylesheet
 
 
 class ThemeTests(unittest.TestCase):
@@ -65,6 +65,46 @@ class ThemeTests(unittest.TestCase):
                 switched = update_stylesheet(installed, theme.render(theme.DEFAULT))
                 self.assertNotIn('test-variant', switched)
                 self.assertEqual(switched.count(END), 1)
+
+    def test_spring_variant(self):
+        css = theme.render('Apalache Spring')
+        self.assertIn('--ldv-color-scheme: light;', css)
+        self.assertNotIn('image-rendering: pixelated', css)
+        self.assertIn('image-rendering: pixelated', theme.render('alpine-winter'))
+
+    def test_local_assets_and_fonts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(theme.ROOT / 'styles', root / 'styles')
+            shutil.copytree(theme.ROOT / 'variants', root / 'variants')
+            folder = root / 'variants' / 'apalache-spring'
+            (folder / 'icons' / 'folder.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            (folder / 'icons' / 'app-files.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            (folder / 'fonts' / 'regular.woff2').write_bytes(b'wOF2fake-test-fixture')
+            (folder / 'wallpaper.webp').write_bytes(b'RIFFfake-test-fixture')
+            with patch.object(theme, 'ROOT', root):
+                css = theme.render('apalache-spring')
+                self.assertIn('data:image/svg+xml;base64,', css)
+                self.assertIn('data:image/webp;base64,', css)
+                self.assertIn('data:font/woff2;base64,', css)
+                self.assertLess(css.index('@font-face'), css.index(theme.SCOPE))
+                self.assertIn('a.app-menu-entry__link', css)
+                with self.assertRaises(ValueError):
+                    theme.asset_url(folder, '../alpine-winter/icons/folder.svg')
+
+    def test_write_large_css_via_stream(self):
+        value = 'x' * 150_000
+        with patch('install.run_occ') as run, patch('install.read_config', return_value=value):
+            write_stylesheet(['php', 'occ'], value)
+            args, kwargs = run.call_args
+            self.assertEqual(args[1:], ('config:import', '/dev/stdin'))
+            self.assertEqual(json.loads(kwargs['input_text'])['apps']['theming_customcss']['customcss'], value)
+
+    def test_write_small_css(self):
+        with patch('install.run_occ') as run, patch('install.read_config', return_value='test'):
+            write_stylesheet(['php', 'occ'], 'test')
+            run.assert_called_once_with(['php', 'occ'], 'config:app:set',
+                                        'theming_customcss', 'customcss', '--value=test')
 
     def test_list_without_target(self):
         self.assertTrue(parse_args(['--list-variants']).list_variants)

@@ -1,0 +1,67 @@
+/* Apalache Spring : interface claire, aérée, icônes natives par défaut. */
+--image-background: var(--ldv-wallpaper, var(--ldv-spring-fallback));
+--image-login-background: var(--ldv-wallpaper, var(--ldv-spring-fallback));
+--color-background-plain-text: var(--ldv-ink);
+--background-image-invert-if-bright: invert(100%);
+--color-scrollbar: rgb(64 102 72 / 32%);
+background-image: var(--ldv-wallpaper, var(--ldv-spring-fallback)) !important;
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+
+&:is(#body-user) #header {
+  --color-background-plain-text: var(--ldv-ink);
+  --background-image-invert-if-bright: invert(100%);
+}
+& :is(#content, #content-vue).app-dashboard {
+  background-color: var(--ldv-dashboard-bg);
+  border: 0;
+  box-shadow: none;
+  & #app-dashboard {
+    background-image: none;
+    background-color: transparent;
+    & > h2 {
+      display: table;
+      margin: 16px auto 12px;
+      padding: var(--ldv-dashboard-heading-padding);
+      max-inline-size: 95%;
+      box-sizing: border-box;
+      color: var(--ldv-ink);
+      font-weight: 600;
+      background-color: var(--ldv-dashboard-heading-bg);
+      border-radius: var(--ldv-dashboard-heading-radius);
+      backdrop-filter: var(--ldv-blur);
+    }
+    & > .panels {
+      max-width: var(--ldv-dashboard-max-width);
+      gap: var(--ldv-dashboard-card-gap);
+    }
+    & > .panels > .panel {
+      width: var(--ldv-dashboard-card-width);
+      max-width: 100%;
+      margin: 6px;
+      min-width: 0;
+      & > .panel--header {
+        background-color: var(--ldv-dashboard-widget-header-bg);
+        border-start-start-radius: var(--ldv-dashboard-widget-radius);
+        border-start-end-radius: var(--ldv-dashboard-widget-radius);
+        padding: var(--ldv-dashboard-widget-header-padding);
+        & > h2 {
+          font-size: var(--ldv-dashboard-widget-title-size);
+          font-weight: 600;
+        }
+      }
+      & > .panel--content {
+        margin: var(--ldv-dashboard-widget-content-padding);
+      }
+    }
+  }
+}
+&:is(#body-login) .guest-content .guest-box {
+  color: var(--ldv-ink);
+}
+@media (prefers-reduced-transparency: reduce) {
+  --ldv-dashboard-heading-bg: var(--ldv-panel);
+  --ldv-dashboard-widget-header-bg: var(--ldv-raised);
+  --ldv-dashboard-bg: var(--ldv-panel);
+}
