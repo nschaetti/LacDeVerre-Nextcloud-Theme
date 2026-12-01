@@ -1,7 +1,3 @@
 # Variant fonts
 
-Set `--ldv-font-family` in tokens.css to a system font or fallback stack.
-For bundled fonts, place `variable.woff2` (weights 100–900), or `regular.woff2`
-(400) and optionally `bold.woff2` (700) here. The compiler emits @font-face and
-uses the bundled family ahead of the fallback stack. Include the font's
-redistribution license. No font is downloaded automatically.
+Set `--ldv-font-family` in tokens.css to a system font or fallback stack. For bundled fonts, place `variable.woff2` (weights 100–900), `variable-italic.woff2`, or `regular.woff2` (400), `medium.woff2` (500), `semibold.woff2` (600) and `bold.woff2` (700) here. WOFF, TTF and OTF extensions work too. Variant-local files take precedence over repository paths declared in variant.json. The compiler emits @font-face and installs it through OCC Custom CSS, so browsers receive the font from Nextcloud. Include the redistribution license. No font is downloaded automatically.

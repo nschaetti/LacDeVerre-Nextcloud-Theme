@@ -70,6 +70,9 @@ class ThemeTests(unittest.TestCase):
         css = theme.render('Apalache Spring')
         self.assertIn('--ldv-color-scheme: light;', css)
         self.assertNotIn('image-rendering: pixelated', css)
+        self.assertNotIn('--ldv-spring-fallback', css)
+        self.assertNotIn('--image-background:', css)
+        self.assertNotIn('background-image: none;', css)
         self.assertIn('image-rendering: pixelated', theme.render('alpine-winter'))
 
     def test_local_assets_and_fonts(self):
@@ -85,12 +88,50 @@ class ThemeTests(unittest.TestCase):
             with patch.object(theme, 'ROOT', root):
                 css = theme.render('apalache-spring')
                 self.assertIn('data:image/svg+xml;base64,', css)
-                self.assertIn('data:image/webp;base64,', css)
+                self.assertNotIn('data:image/webp;base64,', css)
+                self.assertEqual(theme.wallpaper_path('apalache-spring'), folder / 'wallpaper.webp')
                 self.assertIn('data:font/woff2;base64,', css)
                 self.assertLess(css.index('@font-face'), css.index(theme.SCOPE))
                 self.assertIn('a.app-menu-entry__link', css)
                 with self.assertRaises(ValueError):
                     theme.asset_url(folder, '../alpine-winter/icons/folder.svg')
+
+    def test_repository_font_and_wallpaper(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(theme.ROOT / 'styles', root / 'styles')
+            shutil.copytree(theme.ROOT / 'variants', root / 'variants')
+            (root / 'fonts').mkdir()
+            (root / 'images').mkdir()
+            (root / 'fonts' / 'test.ttf').write_bytes(b'test-font')
+            (root / 'images' / 'lake.png').write_bytes(b'test-image')
+            folder = root / 'variants' / 'apalache-spring'
+            (folder / 'variant.json').write_text(json.dumps({
+                'name': 'Apalache Spring',
+                'wallpaper': 'images/lake.png',
+                'font_sources': [{'file': 'fonts/test.ttf', 'weight': '100 900'}],
+            }))
+            with patch.object(theme, 'ROOT', root):
+                css = theme.render('apalache-spring')
+                self.assertIn('data:font/ttf;base64,', css)
+                self.assertIn('format("truetype")', css)
+                self.assertIn('--ldv-bundled-font:', css)
+                self.assertNotIn('data:font/ttf;base64,', theme.render('apalache-spring', include_assets=False))
+                self.assertEqual(theme.wallpaper_path('apalache-spring'), root / 'images' / 'lake.png')
+                self.assertNotIn('data:image/png;base64,', css)
+
+    def test_native_wallpaper_docker_stream(self):
+        from install import install_wallpaper, occ_command
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'lake.png'
+            path.write_bytes(b'image')
+            args = parse_args(['--docker', 'nextcloud', '--install-wallpaper'])
+            with patch('install.subprocess.run') as run:
+                install_wallpaper(args, occ_command(args), path)
+                cmd = run.call_args.args[0]
+                self.assertEqual(cmd[:3], ['docker', 'exec', '-i'])
+                self.assertIn('theming:config background', ' '.join(cmd))
+                self.assertEqual(run.call_args.kwargs['input'], b'image')
 
     def test_write_large_css_via_stream(self):
         value = 'x' * 150_000

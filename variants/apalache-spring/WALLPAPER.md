@@ -1,7 +1,5 @@
 # Wallpaper
 
-Place the supplied spring lake image as `wallpaper.webp` next to tokens.css.
-The installer embeds it automatically for the supported screens including login
-and Dashboard. JPG, JPEG and PNG are also recognized. Until the photographic
-wallpaper is added, Apalache Spring uses a green/blue gradient. Prefer an
-optimized WebP below 1 MiB. The generated photo is supplied separately.
+The variant maps `images/Apalache-Spring.png`. A local `wallpaper.webp`, JPG or PNG next to tokens.css takes precedence.
+
+Run `./install.py --docker nextcloud --variant apalache-spring --install-wallpaper` to set it as the native Nextcloud instance default. Without this flag, the installer leaves existing wallpaper settings untouched. Personal appearance choices are never replaced by CSS.

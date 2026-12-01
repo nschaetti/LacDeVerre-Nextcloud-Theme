@@ -272,5 +272,3 @@
 --ldv-dashboard-widget-header-padding: 8px 12px;
 --ldv-dashboard-widget-title-size: 17px;
 --ldv-dashboard-widget-content-padding: 16px;
-/* Fond de repli si le fichier wallpaper n'est pas présent. */
---ldv-spring-fallback: radial-gradient(ellipse at 15% 4%, #fff5c9 0%, transparent 37%), linear-gradient(155deg, #cce4ac 0%, #9cc99f 40%, #a9d5d8 72%, #83b3c5 100%);

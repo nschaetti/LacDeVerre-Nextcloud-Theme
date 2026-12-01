@@ -52,7 +52,7 @@ If the stylesheet prevents access to the interface, use the uninstall command fr
 - **Personal settings and administration**: section cards, legacy navigation and forms.
 - Shared header, buttons, checkboxes, inputs and profile/action menus on supported screens.
 
-The theme is intentionally scoped to the listed screens; unrelated apps retain their native appearance. High-contrast modes bypass the theme; reduced transparency disables blur and uses opaque surfaces. The selected variant determines the palette on supported screens regardless of the ordinary light/dark preference. Variant-local wallpaper overrides the native wallpaper only within the theme scope. Removing the theme restores native appearance settings. The root wallpaper is unchanged.
+The theme is intentionally scoped to the listed screens; unrelated apps retain their native appearance. High-contrast modes bypass the theme; reduced transparency disables blur and uses opaque surfaces. The selected variant determines the palette on supported screens regardless of the ordinary light/dark preference. Wallpaper is controlled by Nextcloud's native appearance settings. Installing or changing a variant does not override a user's selected wallpaper. An explicit `--install-wallpaper` option sets the instance default using the native theming app; it remains in place after uninstall and can be changed in Nextcloud.
 
 ## Project structure
 
@@ -123,12 +123,15 @@ variants/apalache-spring/
 ```
 
 Set `--ldv-font-family` to use system fonts; bundled WOFF2 files are optional.
-Use `fonts/variable.woff2` for a variable font or the regular/bold pair. The
-installer embeds recognized icons, fonts and wallpaper files automatically.
-Additional scoped CSS may reference `url("asset:icons/custom.svg")`. Missing
-icons retain the native or existing variant appearance. Apalache Spring uses
-a green/blue gradient until its photographic wallpaper is placed in the
-variant folder.
+Use `fonts/variable.woff2` for a variable font or the regular/bold pair; WOFF, TTF and OTF are also supported, as is `variable-italic.ttf`. Variant-local files take precedence over configured repository paths. Apalache Spring already maps the normal and italic Inter variable TTF files under `fonts/Apalache-Spring-Inter/` in its variant.json. The installer embeds web fonts and icons in the CSS stored inside the Nextcloud instance through OCC, so every browser receives the font without OS installation. Additional scoped CSS may reference `url("asset:icons/custom.svg")`. Missing icons retain native appearance.
+
+The wallpaper `images/Apalache-Spring.png` is mapped in variant.json, and a variant-local `wallpaper.webp` (or JPG/PNG) takes precedence. To install the image as the native instance default:
+
+```bash
+./install.py --docker nextcloud --variant apalache-spring --install-wallpaper
+```
+
+Without this option, the current Nextcloud wallpaper is untouched. Users can change their own wallpaper in Preferences → Appearance. The option supports Docker, Compose and host `--path`. It uploads the image through `theming:config background` and does not embed it into CSS.
 
 Large stylesheets are passed to OCC via `config:import /dev/stdin` instead of
 command-line arguments; the installer imports only the Custom CSS app setting
@@ -136,10 +139,10 @@ and verifies it. This assumes Linux/POSIX with /dev/stdin and an OCC wrapper
 forwarding stdin. Limit each asset to 2 MiB and the combined CSS to 4 MiB.
 Prefer small WebP, SVG and WOFF2 files; verify database and app limits on your
 instance. Data URLs work with Nextcloud's default CSP for images and fonts;
-custom policies may differ. No global wallpaper/logo configuration is changed.
+custom policies may differ. No logo configuration is changed. Only the explicit wallpaper option changes the instance default.
 
 ```bash
-python3 theme.py --variant apalache-spring --output apalache-spring.css
+python3 theme.py --variant apalache-spring --no-assets --output apalache-spring.css
 ./install.py --docker nextcloud --variant apalache-spring
 ```
 
@@ -149,4 +152,4 @@ The source is designed for modern Firefox/Chromium with CSS nesting and `:has()`
 
 For first installation, verify login in a private browser window, Dashboard widgets, Calendar month/week/day, preferences and administration, then Files in list/grid modes. Check compact screens and high-contrast settings. No live Nextcloud instance was available to visually validate this update.
 
-The existing license and root wallpaper are unchanged. The generated spring photographic wallpaper is provided separately.
+The existing license and root wallpaper are unchanged. The lightweight committed Spring CSS omits embedded fonts and icons; the installer always generates the full version from the available assets.

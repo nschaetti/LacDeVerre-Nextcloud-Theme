@@ -16,9 +16,12 @@ SCOPE = ('body:is(#body-user, #body-login)'
          ':is(.app-files, .app-dashboard, .app-calendar, .app-settings)))')
 MEDIA = '@media (forced-colors: none) and (prefers-contrast: no-preference)'
 MIME = {'.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
-        '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2'}
+        '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2',
+        '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf'}
 ICON_EXTENSIONS = ('.svg', '.png', '.webp')
 WALLPAPER_EXTENSIONS = ('.webp', '.jpg', '.jpeg', '.png')
+FONT_FORMATS = {'.woff2': 'woff2', '.woff': 'woff', '.ttf': 'truetype', '.otf': 'opentype'}
+FONT_EXTENSIONS = tuple(FONT_FORMATS)
 ASSET_REF = re.compile(r"""url\(\s*(['"])asset:([A-Za-z0-9_./-]+)\1\s*\)""")
 MAX_ASSET_BYTES = 2 * 1024 * 1024
 
@@ -76,24 +79,71 @@ def expand_assets(css, folder):
     return ASSET_REF.sub(lambda m: asset_url(folder, m[2]), css)
 
 
+def repository_asset(relative, directory, extensions):
+    """Resolve an explicitly configured asset inside a repository asset directory."""
+    if not isinstance(relative, str) or not relative:
+        raise ValueError('Asset path must be a nonempty string')
+    base = (ROOT / directory).resolve()
+    path = (ROOT / relative).resolve()
+    if base not in path.parents or path.suffix.lower() not in extensions:
+        raise ValueError(f'Invalid {directory} asset: {relative}')
+    return path
+
+
+def wallpaper_path(variant):
+    """Find the optional wallpaper for native Nextcloud theming installation."""
+    key = resolve_variant(variant)
+    folder = ROOT / 'variants' / key
+    local = find_asset(folder, 'wallpaper', WALLPAPER_EXTENSIONS)
+    if local:
+        path = (folder / local).resolve()
+        if folder.resolve() not in path.parents:
+            raise ValueError('Wallpaper must be inside its variant')
+        return path
+    configured = variants()[key].get('wallpaper')
+    if configured:
+        path = repository_asset(configured, 'images', WALLPAPER_EXTENSIONS)
+        if path.is_file():
+            return path
+    return None
+
+
 def font_rules(folder, key):
     family = f'"LDV {key}"'
-    variable = find_asset(folder, 'fonts/variable', ('.woff2',))
-    if variable:
-        faces = [(variable, '100 900')]
-    else:
-        faces = [(f'fonts/{name}.woff2', weight)
-                 for name, weight in (('regular', '400'), ('bold', '700'))
-                 if (folder / f'fonts/{name}.woff2').is_file()]
+    faces = []
+    for style, variable_name, static_names in (
+        ('normal', 'variable', (('regular', '400'), ('medium', '500'), ('semibold', '600'), ('bold', '700'))),
+        ('italic', 'variable-italic', (('italic', '400'), ('bold-italic', '700'))),
+    ):
+        variable = find_asset(folder, f'fonts/{variable_name}', FONT_EXTENSIONS)
+        if variable:
+            faces.append((folder, variable, '100 900', style))
+        else:
+            for name, weight in static_names:
+                path = find_asset(folder, f'fonts/{name}', FONT_EXTENSIONS)
+                if path:
+                    faces.append((folder, path, weight, style))
+    # Variant-local fonts take precedence; otherwise use explicitly mapped
+    # repository files (for example the original Google Fonts distribution).
+    if not any(face[3] == 'normal' for face in faces):
+        for spec in variants()[key].get('font_sources', []):
+            path = repository_asset(spec['file'], 'fonts', FONT_EXTENSIONS)
+            weight = str(spec.get('weight', '100 900'))
+            style = spec.get('style', 'normal')
+            if not re.fullmatch(r'[1-9]00(?: [1-9]00)?', weight) or style not in ('normal', 'italic'):
+                raise ValueError(f'Invalid font face configuration: {spec}')
+            if path.is_file() and not any(face[3] == style for face in faces):
+                faces.append((ROOT / 'fonts', path.relative_to((ROOT / 'fonts').resolve()).as_posix(), weight, style))
     if not faces:
         return '', ''
     rules = []
-    for path, weight in faces:
+    for base, path, weight, style in faces:
+        fmt = FONT_FORMATS[Path(path).suffix.lower()]
         rules.append('@font-face {\n'
                      f'  font-family: {family};\n'
-                     f'  src: {asset_url(folder, path)} format("woff2");\n'
+                     f'  src: {asset_url(base, path)} format("{fmt}");\n'
                      f'  font-weight: {weight};\n'
-                     '  font-style: normal;\n'
+                     f'  font-style: {style};\n'
                      '  font-display: swap;\n}')
     return '\n\n'.join(rules), f'--ldv-bundled-font: {family}, var(--ldv-font-family, system-ui, sans-serif);'
 
@@ -101,16 +151,6 @@ def font_rules(folder, key):
 def visual_assets(folder):
     """Convention-based assets; missing files keep native icons."""
     rules = []
-    wallpaper = find_asset(folder, 'wallpaper', WALLPAPER_EXTENSIONS)
-    if wallpaper:
-        rules.append(f'--ldv-wallpaper: {asset_url(folder, wallpaper)};\n'
-                     '--image-background: var(--ldv-wallpaper);\n'
-                     '--image-login-background: var(--ldv-wallpaper);\n'
-                     'background-image: var(--ldv-wallpaper) !important;\n'
-                     'background-size: cover;\nbackground-position: center;\n'
-                     'background-attachment: fixed;\n'
-                     '& :is(#content, #content-vue).app-dashboard #app-dashboard {\n'
-                     '  background-image: none;\n}')
     for kind in ('folder', 'file'):
         relative = find_asset(folder, f'icons/{kind}', ICON_EXTENSIONS)
         if relative:
@@ -138,7 +178,7 @@ def visual_assets(folder):
     return '\n\n'.join(rules)
 
 
-def render(variant=DEFAULT):
+def render(variant=DEFAULT, *, include_assets=True):
     key = resolve_variant(variant)
     folder = ROOT / 'variants' / key
     tokens = folder / 'tokens.css'
@@ -148,7 +188,7 @@ def render(variant=DEFAULT):
     if custom.is_file():
         files.append(custom)
     chunks = []
-    faces, font_token = font_rules(folder, key)
+    faces, font_token = font_rules(folder, key) if include_assets else ('', '')
     for path in files:
         css = path.read_text(encoding='utf-8').strip()
         if '/* BEGIN Lac de Verre */' in css or '/* END Lac de Verre */' in css:
@@ -156,7 +196,7 @@ def render(variant=DEFAULT):
         if path == tokens and font_token:
             css += '\n' + font_token
         chunks.append(f'/* {path.relative_to(ROOT).as_posix()} */\n{expand_assets(css, folder)}')
-    assets = visual_assets(folder)
+    assets = visual_assets(folder) if include_assets else ''
     if assets:
         chunks.append('/* Automatically embedded variant assets */\n' + assets)
     accessibility = ROOT / 'styles' / '90-accessibility.css'
@@ -172,13 +212,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--variant', default=DEFAULT)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--no-assets', action='store_true', help='generate a lightweight CSS preview without bundled fonts or convention-based icons')
     parser.add_argument('--list-variants', action='store_true')
     args = parser.parse_args()
     if args.list_variants:
         for key, data in variants().items():
             print(f'{key}: {data["name"]}')
         return
-    css = render(args.variant)
+    css = render(args.variant, include_assets=not args.no_assets)
     if args.output:
         args.output.write_text(css, encoding='utf-8')
     else:

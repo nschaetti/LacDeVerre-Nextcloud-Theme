@@ -9,8 +9,9 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 
-from theme import DEFAULT, render, resolve_variant, variants
+from theme import DEFAULT, font_rules, render, resolve_variant, variants, wallpaper_path, ROOT
 
 APP = 'theming_customcss'
 BEGIN = '/* BEGIN Lac de Verre */'
@@ -28,12 +29,15 @@ def parse_args(argv=None):
     target.add_argument('--occ', metavar='COMMAND', help="custom occ command, e.g. 'sudo nextcloud.occ'")
     parser.add_argument('--user', default='www-data', help='Nextcloud web user')
     parser.add_argument('--variant', help='variant id or display name')
+    parser.add_argument('--install-wallpaper', action='store_true', help='set the selected variant image as the native instance default wallpaper; personal choices remain available')
     parser.add_argument('--list-variants', action='store_true', help='list variants without contacting Nextcloud')
     args = parser.parse_args(argv)
     if not args.list_variants and not any((args.docker, args.compose, args.path, args.occ)):
         parser.error('specify --docker, --compose, --path or --occ')
-    if args.action == 'uninstall' and args.variant:
-        parser.error('--variant is only used when installing')
+    if args.action == 'uninstall' and (args.variant or args.install_wallpaper):
+        parser.error('--variant and --install-wallpaper are only used when installing')
+    if args.install_wallpaper and args.occ:
+        parser.error('--install-wallpaper requires --docker, --compose or --path')
     return args
 
 
@@ -131,6 +135,32 @@ def choose_variant(requested, current, interactive=None):
             print('Invalid choice. Enter a number, variant id or name.')
 
 
+def install_wallpaper(args, command, path):
+    """Upload to the server's native theming app, not to Custom CSS."""
+    if args.docker or args.compose:
+        prefix = command[:-2]  # replace php occ with a temporary-file upload
+        if args.docker:
+            prefix = [*prefix[:2], '-i', *prefix[2:]]
+        script = (
+            'set -eu; umask 077; tmp=$(mktemp -d); '
+            'trap \'rm -rf "$tmp"\' EXIT; '
+            'cat > "$tmp/wallpaper.$1"; '
+            'php occ --no-interaction theming:config background "$tmp/wallpaper.$1"'
+        )
+        subprocess.run([*prefix, 'sh', '-c', script, 'ldv-wallpaper', path.suffix.lower()[1:]],
+                       input=path.read_bytes(), check=True)
+    else:
+        # The web user may differ from the user invoking the installer.
+        with tempfile.TemporaryDirectory(prefix='ldv-wallpaper-') as tmp:
+            folder = Path(tmp)
+            folder.chmod(0o755)
+            image = folder / ('wallpaper' + path.suffix.lower())
+            image.write_bytes(path.read_bytes())
+            image.chmod(0o644)
+            run_occ(command, 'theming:config', 'background', str(image))
+    print('Native instance wallpaper updated. Personal wallpaper settings remain available.')
+
+
 def main(argv=None):
     args = parse_args(argv)
     if args.list_variants:
@@ -143,6 +173,9 @@ def main(argv=None):
     command = occ_command(args)
     current = read_config(command, 'customcss')
     selected = choose_variant(args.variant, current) if args.action == 'install' else None
+    image = wallpaper_path(selected) if args.install_wallpaper else None
+    if args.install_wallpaper and image is None:
+        raise ValueError(f'No wallpaper found for {selected}')
     updated = update_stylesheet(current, render(selected) if selected else None)
     # Keep the database-backed Custom CSS response reasonably small.
     if len(updated.encode('utf-8')) > 4 * 1024 * 1024:
@@ -161,13 +194,18 @@ def main(argv=None):
         cache_version = sha256(updated.encode('utf-8')).hexdigest()[:16]
         if read_config(command, 'cachebuster') != cache_version:
             run_occ(command, 'config:app:set', APP, 'cachebuster', f'--value={cache_version}')
+    if selected:
+        faces, _ = font_rules(ROOT / 'variants' / selected, selected)
+        print('Bundled web font installed via Custom CSS.' if faces else 'Using the variant system font stack.')
+    if image:
+        install_wallpaper(args, command, image)
     print(f'Lac de Verre — {variants()[selected]["name"]} installed.' if selected else 'Lac de Verre removed.')
 
 
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, RuntimeError, EOFError) as error:
+    except (OSError, ValueError, RuntimeError, EOFError, subprocess.CalledProcessError) as error:
         sys.exit(f'Lac de Verre: {error}')
     except KeyboardInterrupt:
         sys.exit(130)

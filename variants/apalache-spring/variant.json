@@ -1,4 +1,17 @@
 {
   "name": "Apalache Spring",
-  "description": "A bright minimalist glass theme inspired by spring lakes, pale sage and iCloud."
+  "description": "A bright minimalist glass theme inspired by spring lakes, pale sage and iCloud.",
+  "wallpaper": "images/Apalache-Spring.png",
+  "font_sources": [
+    {
+      "file": "fonts/Apalache-Spring-Inter/Inter-VariableFont_opsz,wght.ttf",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "file": "fonts/Apalache-Spring-Inter/Inter-Italic-VariableFont_opsz,wght.ttf",
+      "weight": "100 900",
+      "style": "italic"
+    }
+  ]
 }
