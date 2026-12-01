@@ -1,0 +1,77 @@
+/* Summer Night Hakone : verre sombre, commandes arrondies, icônes natives par défaut.
+ * Le wallpaper est géré exclusivement par Nextcloud (préférences / administration). */
+/* Rayons natifs de Nextcloud : commandes et surfaces. */
+--border-radius-element: 14px;
+--border-radius-large: 20px;
+--border-radius-container: 24px;
+--border-radius-container-large: 24px;
+--border-radius-pill: 999px;
+--color-background-plain-text: var(--ldv-ink);
+--background-image-invert-if-bright: none;
+--color-scrollbar: rgb(170 185 212 / 32%);
+
+&:is(#body-user) #header {
+  --color-background-plain-text: var(--ldv-ink);
+  --background-image-invert-if-bright: none;
+}
+& :is(#content, #content-vue).app-dashboard {
+  background-color: var(--ldv-dashboard-bg);
+  border: 0;
+  box-shadow: none;
+  & #app-dashboard {
+    background-color: transparent;
+    & > h2 {
+      display: table;
+      margin: 16px auto 12px;
+      padding: var(--ldv-dashboard-heading-padding);
+      max-inline-size: 95%;
+      box-sizing: border-box;
+      color: var(--ldv-ink);
+      font-weight: 600;
+      background-color: var(--ldv-dashboard-heading-bg);
+      border-radius: var(--ldv-dashboard-heading-radius);
+      backdrop-filter: var(--ldv-blur);
+    }
+    & > .panels {
+      max-width: var(--ldv-dashboard-max-width);
+      gap: var(--ldv-dashboard-card-gap);
+    }
+    & > .panels > .panel {
+      width: var(--ldv-dashboard-card-width);
+      max-width: 100%;
+      margin: 6px;
+      min-width: 0;
+      & > .panel--header {
+        background-color: var(--ldv-dashboard-widget-header-bg);
+        border-start-start-radius: var(--ldv-dashboard-widget-radius);
+        border-start-end-radius: var(--ldv-dashboard-widget-radius);
+        padding: var(--ldv-dashboard-widget-header-padding);
+        & > h2 {
+          font-size: var(--ldv-dashboard-widget-title-size);
+          font-weight: 600;
+        }
+      }
+      & > .panel--content {
+        margin: var(--ldv-dashboard-widget-content-padding);
+      }
+    }
+  }
+}
+&:is(#body-login) .guest-content .guest-box {
+  color: var(--ldv-ink);
+}
+@media (prefers-reduced-transparency: reduce) {
+  --ldv-dashboard-heading-bg: var(--ldv-panel);
+  --ldv-dashboard-widget-header-bg: var(--ldv-raised);
+  --ldv-dashboard-bg: var(--ldv-panel);
+}
+
+/* Navigation et actions flottantes : une sélection bleue, des fonds discrets. */
+& :is(#app-navigation, #app-navigation-vue) .app-navigation-entry.active {
+  --color-primary-element: var(--ldv-selection);
+  --color-primary-element-text: var(--ldv-ink);
+}
+/* Accent pour les interrupteurs natifs, sans modifier leur comportement. */
+& input[type="checkbox"][role="switch"] {
+  accent-color: var(--ldv-ice);
+}

@@ -1,0 +1,1010 @@
+/* Lac de Verre — generated CSS; variant: summer-night-hakone */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  body:is(#body-user, #body-login):not([data-theme-dark-highcontrast], [data-theme-light-highcontrast], [data-theme-highcontrast]):is(#body-login, :has(:is(#content, #content-vue):is(.app-files, .app-dashboard, .app-calendar, .app-settings))) {
+    /* variants/summer-night-hakone/tokens.css */
+    /* Summer Night Hakone — variables communes et spécifiques.
+     * Les trois composantes RGB sont séparées par des espaces dans rgb().
+     * Un alpha de 0% est transparent, 100% est opaque.
+     * Les variables sont assemblées par theme.py ; ne pas ajouter de :root ici.
+     */
+    /* TYPOGRAPHIE — famille, mode des contrôles natifs et taille des pictogrammes. */
+    --ldv-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --ldv-color-scheme: dark;
+    --ldv-invert-if-dark: invert(100%);
+    --ldv-invert-if-bright: none;
+    --ldv-file-icon-size: 90%;
+    --ldv-app-icon-size: contain;
+
+    /* Texte principal de Nextcloud, y compris les libellés de sélection. */
+    --ldv-ink: #f1f3fa;
+    /* Texte secondaire, par exemple les dates et les métadonnées. */
+    --ldv-muted: #b4bdcf;
+    /* Fond solide de la barre latérale en affichage compact. Sert aussi en transparence réduite. */
+    --ldv-lake: #1b2232;
+    /* Fond solide de référence des composants Nextcloud. Remplace le verre en transparence réduite. */
+    --ldv-panel: #202737;
+    /* Teinte du grand panneau. Baisse le pourcentage pour voir davantage le wallpaper. */
+    --ldv-glass: rgb(32 39 55 / 88%);
+    /* Teinte ajoutée à la navigation latérale sur bureau, par-dessus le verre du panneau. */
+    --ldv-pane: rgb(20 26 40 / 58%);
+    /* Teinte et opacité de la barre supérieure sur toute la largeur de la page. */
+    --ldv-header: rgb(20 26 40 / 62%);
+    /* Fond des menus déroulants. Une opacité élevée facilite la lecture. */
+    --ldv-menu: rgb(43 51 69 / 95%);
+    /* Fond de la ligne des titres de colonnes, comme Nom, Taille et Modifié. */
+    --ldv-table-head: rgb(28 34 50 / 65%);
+    /* Rayon du flou du wallpaper sous le panneau. Sert aussi au flou des menus. */
+    --ldv-blur: blur(22px);
+    /* Rayon du flou derrière la barre supérieure, indépendant du grand panneau. */
+    --ldv-header-blur: blur(24px);
+    /* Couleur de repli pour les traits. Les réglages par zone sont plus bas. */
+    --ldv-line: rgb(169 184 211 / 15%);
+    /* Accent de référence pour les boutons, les cases, les liens et le focus clavier. */
+    --ldv-ice: #70b7ff;
+    /* Fond de l’entrée active dans la navigation et des lignes actives de la liste. */
+    --ldv-selection: #263d5c;
+    /* Couleur de l’étoile des favoris. Le dessin des icônes de dossiers est défini plus bas. */
+    --ldv-amber: #ffc490;
+    /* Espace sur bureau autour du panneau, y compris entre la barre supérieure et le panneau. */
+    --ldv-inset: 32px;
+    /* Position du haut du panneau en affichage compact, calée sous la barre supérieure. */
+    --ldv-panel-top: var(--header-height);
+    /* Marges natives de Nextcloud en affichage compact, reprises par le calque flouté. */
+    --ldv-panel-edge: var(--body-container-margin);
+    /* Arrondi natif du panneau en affichage compact. */
+    --ldv-panel-radius: var(--body-container-radius);
+
+    /* BORDURES — couleur (avec alpha), puis largeur. 0px masque le trait. */
+    --ldv-border-header: rgb(190 204 230 / 13%);
+    --ldv-border-panel: rgb(190 204 230 / 23%);
+    --ldv-border-sidebar: var(--ldv-line);
+    --ldv-border-toolbar: var(--ldv-line);
+    --ldv-border-table-head: var(--ldv-line);
+    --ldv-border-table-row: var(--ldv-line);
+    --ldv-border-table-footer: var(--ldv-line);
+    --ldv-border-header-width: 1px;
+    --ldv-border-panel-width: 1px;
+    --ldv-border-sidebar-width: 1px;
+    --ldv-border-toolbar-width: 1px;
+    --ldv-border-table-head-width: 1px;
+    --ldv-border-table-row-width: 1px;
+    --ldv-border-table-footer-width: 0px;
+
+    /* ESPACEMENTS — block = haut/bas, inline = gauche/droite en français.
+     * Les lignes de la liste ont une hauteur calculée par Nextcloud. Leur
+     * padding vertical doit rester assez petit pour laisser tenir le texte.
+     */
+    --ldv-header-padding-inline: 16px;
+    --ldv-sidebar-padding: 8px;
+    --ldv-sidebar-active-bg: var(--ldv-selection);
+    --ldv-sidebar-link-icon: var(--ldv-ink);
+    --ldv-sidebar-link-padding-inline: 12px;
+    --ldv-main-padding-inline: clamp(12px, 1.5vw, 26px);
+    --ldv-main-padding-inline-compact: 0px;
+    --ldv-main-padding-block: 0px;
+    --ldv-toolbar-padding-block: 8px 12px;
+    --ldv-toolbar-padding-inline: 0px;
+    --ldv-toolbar-gap: 8px;
+    --ldv-table-head-padding: 0px;
+    --ldv-table-footer-padding: 0px;
+    --ldv-table-cell-padding-block: 0px;
+    --ldv-table-cell-padding-inline: 0px;
+    --ldv-table-grid-padding: 18px;
+    --ldv-filter-padding-block: calc(var(--default-grid-baseline, 4px) / 2);
+    --ldv-footer-bg: rgb(28 34 50 / 94%);
+    --ldv-panel-shadow: 0 24px 60px rgb(5 9 20 / 36%), 0 2px 8px rgb(5 9 20 / 15%);
+
+    /* BOUTONS — primaire (Nouveau), secondaire (avec fond), discret
+     * (actions de la barre d’outils). Les suffixes bg/text/icon/border
+     * règlent le fond, le libellé, le pictogramme et le contour séparément.
+     */
+    --ldv-button-primary-bg: #0060c7;
+    --ldv-button-primary-text: #ffffff;
+    --ldv-button-primary-icon: var(--ldv-button-primary-text);
+    --ldv-button-primary-border: rgb(116 181 255 / 23%);
+    --ldv-button-primary-hover: #0755a7; /* Texte clair lisible au survol. */
+    --ldv-button-primary-pressed: #08498e;
+    --ldv-button-secondary-bg: #343d50;
+    --ldv-button-secondary-text: var(--ldv-ink);
+    --ldv-button-secondary-icon: var(--ldv-button-secondary-text);
+    --ldv-button-secondary-border: rgb(184 198 224 / 18%);
+    --ldv-button-secondary-hover: #404b60;
+    --ldv-button-secondary-pressed: #49566e;
+    --ldv-button-tertiary-bg: transparent;
+    --ldv-button-tertiary-text: var(--ldv-ink);
+    --ldv-button-tertiary-icon: var(--ldv-button-tertiary-text);
+    --ldv-button-tertiary-border: transparent;
+    --ldv-button-tertiary-hover: rgb(164 183 218 / 13%);
+    --ldv-button-tertiary-pressed: var(--ldv-button-tertiary-hover);
+    /* Boutons discrets sans fond au survol, dont les déclencheurs de la barre supérieure. */
+    --ldv-button-bare-hover: rgb(164 183 218 / 12%);
+    --ldv-button-bare-pressed: rgb(164 183 218 / 20%);
+    /* Géométrie commune. Les deux valeurs de padding-block donnent haut, puis bas. */
+    --ldv-button-radius: 999px;
+    --ldv-button-border-width: 1px;
+    --ldv-button-border-bottom-width: 1px;
+    --ldv-button-padding-block: 4px;
+    /* initial garde le padding calculé par Nextcloud. Saisis 8px 14px pour le remplacer. */
+    --ldv-button-padding-inline: initial;
+    --ldv-button-icon-padding-inline: initial;
+    --ldv-button-gap: 4px;
+    /* initial conserve la taille minimale de la variante Nextcloud. */
+    --ldv-button-min-size: initial;
+    --ldv-button-icon-opacity: 1;
+    --ldv-button-shadow: none;
+    --ldv-button-font-size: var(--default-font-size);
+    --ldv-button-font-weight: 500;
+    --ldv-button-disabled-opacity: 0.5;
+    /* Contour de focus clavier des boutons et des menus. */
+    --ldv-focus-color: #87c4ff;
+    --ldv-focus-width: 2px;
+    --ldv-focus-shadow: 0 0 0 3px rgb(112 183 255 / 26%);
+
+    /* CASES À COCHER — le cadre, le remplissage et le symbole sont indépendants. */
+    --ldv-check-border: #8190aa;
+    --ldv-check-bg: transparent;
+    --ldv-check-checked-border: var(--ldv-ice);
+    --ldv-check-checked-bg: var(--ldv-ice);
+    --ldv-check-mark: #10223b;
+    --ldv-check-size: 18px;
+    --ldv-check-border-width: 2px;
+    --ldv-check-radius: 5px;
+    --ldv-check-mark-width: 2px;
+
+    /* CHAMPS — recherche, saisie et renommage. Les valeurs *-icon-end et
+     * *-icon-start réservent de la place pour l’icône ou le bouton Effacer.
+     */
+    --ldv-input-bg: rgb(14 21 35 / 84%);
+    /* Le champ latéral peut garder sa propre teinte et son contour. */
+    --ldv-sidebar-input-bg: var(--ldv-input-bg);
+    --ldv-sidebar-input-border: var(--ldv-input-border);
+    --ldv-input-text: var(--ldv-ink);
+    --ldv-input-placeholder: var(--ldv-muted);
+    --ldv-input-icon: var(--ldv-ink);
+    --ldv-input-border: #69778f;
+    --ldv-input-focus-border: var(--ldv-ice); /* Une couleur, pas une bordure complète. */
+    --ldv-input-radius: 14px;
+    --ldv-input-pill-radius: var(--border-radius-pill);
+    --ldv-input-border-width: var(--border-width-input, 1px);
+    --ldv-input-padding-block: 3px;
+    --ldv-input-padding-inline: 12px;
+    --ldv-input-padding-icon-start: calc(var(--default-clickable-area) - var(--default-grid-baseline));
+    --ldv-input-padding-icon-end: var(--ldv-input-padding-icon-start);
+    --ldv-input-shadow: none;
+    --ldv-input-focus-shadow: 0 0 0 3px rgb(112 183 255 / 20%);
+    --ldv-input-font-size: var(--default-font-size);
+
+    /* MENUS FLOTTANTS — bouton … d’un fichier, Nouveau et autres actions. */
+    --ldv-menu-border: rgb(190 204 230 / 22%);
+    --ldv-menu-border-width: 1px;
+    --ldv-menu-radius: 18px;
+    --ldv-menu-padding: 6px;
+    --ldv-menu-shadow: 0 12px 40px rgb(4 8 18 / 45%);
+    --ldv-menu-blur: var(--ldv-blur);
+    --ldv-menu-item-bg: transparent;
+    --ldv-menu-item-hover: #3c465b;
+    --ldv-menu-item-text: var(--ldv-ink);
+    --ldv-menu-item-icon: var(--ldv-menu-item-text);
+    --ldv-menu-item-padding: 5px 10px;
+    --ldv-menu-item-radius: 12px;
+
+    /* MENU DU PROFIL — celui ouvert par l’avatar en haut à droite.
+     * Le padding extérieur encadre tout le menu. list-padding règle
+     * le retrait de la liste, item-padding celui de chaque entrée.
+     */
+    --ldv-profile-bg: rgb(43 51 69 / 94%);
+    --ldv-profile-border: var(--ldv-menu-border);
+    --ldv-profile-border-width: 1px;
+    --ldv-profile-radius: 20px;
+    --ldv-profile-padding: 6px;
+    --ldv-profile-list-padding: 6px;
+    --ldv-profile-list-gap: 3px;
+    --ldv-profile-shadow: 0 12px 44px rgb(4 8 18 / 45%);
+    --ldv-profile-blur: blur(22px);
+    --ldv-profile-item-bg: transparent;
+    --ldv-profile-item-hover: var(--ldv-menu-item-hover);
+    --ldv-profile-item-text: var(--ldv-ink);
+    --ldv-profile-item-icon: var(--ldv-profile-item-text);
+    /* Les images d’icône utilisent un filtre CSS et une opacité. Les SVG suivent item-icon. */
+    --ldv-profile-item-image-opacity: 1;
+    --ldv-profile-item-image-filter: var(--background-invert-if-dark);
+    --ldv-profile-item-padding: 5px 12px;
+    --ldv-profile-item-radius: 12px;
+
+    /* PALETTE NEXTCLOUD — valeurs RGB synchronisées avec les couleurs solides. */
+    --ldv-panel-rgb: 32, 39, 55;
+    --ldv-panel-translucent: rgb(32 39 55 / 97%);
+    --ldv-ice-rgb: 112, 183, 255;
+    --ldv-hover: #30394b;
+    --ldv-raised: #30394b;
+    --ldv-raised-strong: #424c61;
+    --ldv-border-strong: #49556b;
+    --ldv-border-contrast: #8190aa;
+    --ldv-accent-text: #10223b;
+    --ldv-accent-hover: #98ccff;
+    --ldv-selection-hover: #304d70;
+    --ldv-desktop-radius: 24px;
+    --ldv-sidebar-width: clamp(225px, 19vw, 255px);
+
+    /* CONNEXION — la carte est indépendante du panneau des applications. */
+    --ldv-login-bg: rgb(32 39 55 / 90%);
+    --ldv-login-border: var(--ldv-border-panel);
+    --ldv-login-border-width: 1px;
+    --ldv-login-radius: 28px;
+    --ldv-login-padding: 32px;
+    --ldv-login-shadow: var(--ldv-panel-shadow);
+    --ldv-login-blur: blur(25px);
+    --ldv-login-input-padding-block: 10px;
+    --ldv-login-button-padding-block: 10px;
+
+    /* ACCUEIL — panneau et widgets, indépendants du fond Fichiers. */
+    --ldv-dashboard-bg: transparent;
+    --ldv-dashboard-widget-bg: rgb(43 51 69 / 92%);
+    --ldv-dashboard-widget-border: rgb(190 204 230 / 22%);
+    --ldv-dashboard-widget-border-width: 1px;
+    --ldv-dashboard-widget-radius: 24px;
+    --ldv-dashboard-widget-padding: 0px;
+    --ldv-dashboard-widget-shadow: 0 12px 32px rgb(4 8 18 / 32%);
+
+    /* AGENDA — ne remplace pas la couleur choisie pour chaque calendrier. */
+    --ldv-calendar-bg: var(--ldv-glass);
+    --ldv-calendar-grid-line: #434e65;
+    --ldv-calendar-today-bg: rgb(112 183 255 / 17%);
+    --ldv-calendar-offhours-bg: rgb(11 17 30 / 25%);
+    --ldv-calendar-now: #ffb59c;
+    --ldv-calendar-heading-bg: rgb(43 51 69 / 90%);
+    --ldv-calendar-event-radius: 8px;
+
+    /* PRÉFÉRENCES / ADMINISTRATION — sections et navigation historique. */
+    --ldv-settings-bg: var(--ldv-glass);
+    --ldv-settings-section-bg: rgb(43 51 69 / 82%);
+    --ldv-settings-section-border: rgb(190 204 230 / 15%);
+    --ldv-settings-section-border-width: 1px;
+    --ldv-settings-section-radius: 20px;
+    --ldv-settings-section-padding: 24px;
+    --ldv-settings-section-gap: 16px;
+    --ldv-settings-content-padding: clamp(12px, 2vw, 32px);
+
+    /* ACCUEIL — cartes indépendantes directement au-dessus du paysage. */
+    --ldv-dashboard-max-width: 1180px;
+    --ldv-dashboard-card-width: 348px;
+    --ldv-dashboard-card-gap: 12px;
+    --ldv-dashboard-heading-bg: rgb(32 39 55 / 90%);
+    --ldv-dashboard-heading-radius: 999px;
+    --ldv-dashboard-heading-padding: 12px 24px;
+    --ldv-dashboard-widget-header-bg: rgb(53 63 83 / 85%);
+    --ldv-dashboard-widget-header-padding: 8px 12px;
+    --ldv-dashboard-widget-title-size: 17px;
+    --ldv-dashboard-widget-content-padding: 16px;
+
+    /* styles/00-nextcloud.css */
+    /* Variables transmises aux composants Nextcloud. Commence par modifier les variables --ldv-* qui les alimentent. */
+    --color-main-text: var(--ldv-ink);
+    --color-main-background: var(--ldv-panel);
+    /* Copie RVB de --ldv-panel sans # ni fonction rgb(). À synchroniser si tu changes le fond solide. */
+    --color-main-background-rgb: var(--ldv-panel-rgb);
+    /* Version à 97 % du fond solide utilisée par certains composants Nextcloud. */
+    --color-main-background-translucent: var(--ldv-panel-translucent);
+    --color-main-background-blur: var(--ldv-glass);
+    --filter-background-blur: var(--ldv-blur);
+    /* Fond au survol. */
+    --color-background-hover: var(--ldv-hover);
+    /* Fond des surfaces secondaires légèrement surélevées. */
+    --color-background-dark: var(--ldv-raised);
+    /* Fond des surfaces secondaires plus marquées. */
+    --color-background-darker: var(--ldv-raised-strong);
+    /* Ces trois variantes appliquent le texte secondaire aux fonds solides et floutés. */
+    --color-text-maxcontrast: var(--ldv-muted);
+    --color-text-maxcontrast-default: var(--ldv-muted);
+    --color-text-maxcontrast-background-blur: var(--ldv-muted);
+    /* Traits discrets, traits renforcés et bordures à contraste marqué. */
+    --color-border: var(--ldv-line);
+    --color-border-dark: var(--ldv-border-strong);
+    --color-border-maxcontrast: var(--ldv-border-contrast);
+
+    /* Accent transmis à Nextcloud. Les variantes *-text sont les couleurs du texte sur les boutons. */
+    --color-primary: var(--ldv-ice);
+    --color-primary-text: var(--ldv-accent-text);
+    --color-primary-element: var(--ldv-ice);
+    /* Copie RVB de --ldv-ice. À synchroniser si tu changes l’accent. */
+    --color-primary-element-rgb: var(--ldv-ice-rgb);
+    /* Fond d’un bouton principal au survol. */
+    --color-primary-element-hover: var(--ldv-accent-hover);
+    --color-primary-element-text: var(--ldv-accent-text);
+    --color-primary-element-text-dark: var(--ldv-accent-text);
+    /* Accent doux pour les sélections, suivi des variantes de survol et de texte. */
+    --color-primary-element-light: var(--ldv-selection);
+    --color-primary-element-light-hover: var(--ldv-selection-hover);
+    --color-primary-element-light-text: var(--ldv-ink);
+    /* Couleur de l’accent lorsqu’il est affiché comme texte sur le fond normal. */
+    --color-primary-text-on-default: var(--ldv-ice);
+    --color-favorite: var(--ldv-amber);
+    /* Filtres des icônes natives selon le fond. Le fond d’écran lui-même est réglé dans Nextcloud. */
+    --background-invert-if-dark: var(--ldv-invert-if-dark, invert(100%));
+    --background-invert-if-bright: var(--ldv-invert-if-bright, none);
+
+    color: var(--ldv-ink);
+    /* Typographie et apparence des contrôles natifs propres à la variante. */
+    --font-face: var(--ldv-bundled-font, var(--ldv-font-family, system-ui, sans-serif));
+    font-family: var(--font-face);
+    color-scheme: var(--ldv-color-scheme, dark);
+
+    /* styles/10-layout.css */
+    /* Calque du wallpaper flouté sous le panneau. Il évite de dépendre de backdrop-filter pour le grand panneau. */
+    &:is(#body-user):has(:is(#content, #content-vue):is(.app-files, .app-dashboard, .app-calendar, .app-settings))::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      /* Récupère le wallpaper ou la couleur de fond sélectionnés dans les paramètres Nextcloud. */
+      background: inherit;
+      filter: var(--ldv-blur);
+      /* Découpe le flou aux dimensions du panneau pour garder le fond net dans les marges. */
+      clip-path: inset(var(--ldv-panel-top) var(--ldv-panel-edge) var(--ldv-panel-edge) round var(--ldv-panel-radius));
+    }
+
+    /* Barre supérieure de Nextcloud sur la largeur de la page. */
+    &:is(#body-user) #header {
+      background-color: var(--ldv-header);
+      border-block-end: var(--ldv-border-header-width) solid var(--ldv-border-header);
+      padding-inline: var(--ldv-header-padding-inline);
+
+      /* Le filtre de la barre vit sur son propre calque pour laisser le menu
+       * de profil flouter le contenu situé derrière lui.
+       */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        -webkit-backdrop-filter: var(--ldv-header-blur);
+        backdrop-filter: var(--ldv-header-blur);
+      }
+    }
+
+    /* Contour et teinte du grand panneau des applications. */
+    & :is(#content, #content-vue):is(.app-files, .app-calendar, .app-settings, .app-dashboard) {
+      background-color: var(--ldv-glass);
+      border: var(--ldv-border-panel-width) solid var(--ldv-border-panel);
+
+      /* Navigation à gauche, avec un séparateur du côté des fichiers. */
+      & :is(#app-navigation, #app-navigation-vue) {
+        background-color: var(--ldv-lake);
+        border-inline-end: var(--ldv-border-sidebar-width) solid var(--ldv-border-sidebar);
+        padding: var(--ldv-sidebar-padding);
+
+        & .input-field {
+          --input-border-color: var(--ldv-sidebar-input-border);
+
+          & .input-field__input {
+            background-color: var(--ldv-sidebar-input-bg);
+          }
+        }
+
+        & .app-navigation-entry-link {
+          padding-inline: var(--ldv-sidebar-link-padding-inline);
+        }
+
+        & .app-navigation-entry-icon {
+          color: var(--ldv-sidebar-link-icon);
+        }
+      }
+
+      /* La zone centrale laisse apparaître le verre du panneau sous la liste. */
+      & :is(#app-content, #app-content-vue) {
+        background-color: transparent;
+        padding-block: var(--ldv-main-padding-block);
+        padding-inline: var(--ldv-main-padding-inline-compact);
+      }
+    }
+
+    /* Mise en page bureau. À 1024 px et en dessous, Nextcloud garde sa disposition compacte. */
+    @media (width > 1024px) {
+      --ldv-panel-top: calc(var(--header-height) + var(--ldv-inset));
+      --ldv-panel-edge: var(--ldv-inset);
+      /* Arrondi du panneau sur bureau. La découpe du flou suit le même rayon. */
+      --ldv-panel-radius: var(--ldv-desktop-radius);
+
+      & :is(#content, #content-vue):is(.app-files, .app-calendar, .app-settings, .app-dashboard) {
+        margin: 0;
+        inset-inline: var(--ldv-panel-edge);
+        top: var(--ldv-panel-top);
+        bottom: var(--ldv-panel-edge);
+        width: auto;
+        height: auto;
+        border-radius: var(--ldv-panel-radius);
+        /* Ombre du panneau. 24px règle le décalage vertical, 56px le rayon du flou. */
+        box-shadow: var(--ldv-panel-shadow);
+
+        /* Calque externe de la navigation. Sa transparence laisse apparaître le verre du panneau. */
+        & .files-navigation.app-navigation {
+          background-color: transparent;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+
+        & :is(#app-navigation, #app-navigation-vue) {
+          background-color: var(--ldv-pane);
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+
+        &:is(.app-files) #app-navigation-vue {
+          /* Largeur maximale de la navigation sur bureau, entre 226 et 254 px selon la fenêtre. */
+          --app-navigation-max-width: var(--ldv-sidebar-width);
+        }
+
+        &:is(.app-files) :is(#app-content, #app-content-vue) {
+          /* Espace horizontal à l’intérieur de la liste sur bureau, entre 8 et 18 px. */
+          padding-inline: var(--ldv-main-padding-inline);
+        }
+      }
+    }
+
+    /* styles/20-components.css */
+    /* BOUTONS NEXTCLOUD — applique les options de chaque variante. Les boutons
+     * d’erreur, d’avertissement et de succès gardent leurs couleurs natives.
+     */
+    & .button-vue:not(.action-button, .checkbox-radio-switch, .account-menu-entry) {
+      --button-radius: var(--ldv-button-radius);
+      border-width: var(--ldv-button-border-width);
+      border-block-end-width: var(--ldv-button-border-bottom-width);
+      padding-block: var(--ldv-button-padding-block);
+      padding-inline: var(--ldv-button-padding-inline, var(--button-padding));
+      box-shadow: var(--ldv-button-shadow);
+      font-size: var(--ldv-button-font-size);
+      font-weight: var(--ldv-button-font-weight);
+      min-inline-size: var(--ldv-button-min-size, var(--button-size));
+      min-block-size: var(--ldv-button-min-size, var(--button-size));
+
+      & .button-vue__icon {
+        opacity: var(--ldv-button-icon-opacity);
+      }
+
+      /* Le composant applique déjà !important au contour de focus. */
+      &:focus-visible {
+        outline: var(--ldv-focus-width) solid var(--ldv-focus-color) !important;
+        box-shadow: var(--ldv-focus-shadow) !important;
+      }
+
+      &:is(.button-vue--icon-only, :has(.button-vue__text:empty)) {
+        padding-inline: var(--ldv-button-icon-padding-inline, var(--button-padding));
+      }
+
+      & .button-vue__wrapper {
+        gap: var(--ldv-button-gap);
+      }
+
+      &:is(.button-vue--primary, .button-vue--vue-primary) {
+        --button-fill: var(--ldv-button-primary-bg);
+        --button-label: var(--ldv-button-primary-text);
+        --button-glyph: var(--ldv-button-primary-icon);
+        --button-stroke: var(--ldv-button-primary-border);
+        --button-hover-fill: var(--ldv-button-primary-hover);
+        --button-pressed-fill: var(--ldv-button-primary-pressed);
+      }
+
+      &:is(.button-vue--secondary, .button-vue--vue-secondary) {
+        --button-fill: var(--ldv-button-secondary-bg);
+        --button-label: var(--ldv-button-secondary-text);
+        --button-glyph: var(--ldv-button-secondary-icon);
+        --button-stroke: var(--ldv-button-secondary-border);
+        --button-hover-fill: var(--ldv-button-secondary-hover);
+        --button-pressed-fill: var(--ldv-button-secondary-pressed);
+      }
+
+      &.button-vue--tertiary:not(:is(.button-vue--tertiary-on-primary, .button-vue--vue-tertiary-on-primary)) {
+        --button-fill: var(--ldv-button-tertiary-bg);
+        --button-label: var(--ldv-button-tertiary-text);
+        --button-glyph: var(--ldv-button-tertiary-icon);
+        --button-stroke: var(--ldv-button-tertiary-border);
+        --button-hover-fill: var(--ldv-button-tertiary-hover);
+        --button-pressed-fill: var(--ldv-button-tertiary-pressed);
+      }
+
+      &:is(.button-vue--tertiary-no-background, .button-vue--vue-tertiary-no-background) {
+        --button-hover-fill: var(--ldv-button-bare-hover);
+        --button-pressed-fill: var(--ldv-button-bare-pressed);
+      }
+
+      &:is(.button-vue--primary, .button-vue--vue-primary, .button-vue--secondary, .button-vue--vue-secondary, .button-vue--tertiary:not(:is(.button-vue--tertiary-on-primary, .button-vue--vue-tertiary-on-primary))) {
+        background-color: var(--button-fill);
+        border-color: var(--button-stroke);
+        color: var(--button-label);
+
+        & .button-vue__icon {
+          color: var(--button-glyph);
+        }
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+          background-color: var(--button-hover-fill);
+        }
+        &:is(:active, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) {
+          background-color: var(--button-pressed-fill);
+        }
+      }
+
+      &:is(:disabled, [aria-disabled="true"]) {
+        opacity: var(--ldv-button-disabled-opacity);
+      }
+    }
+
+    /* CHAMPS NEXTCLOUD — ajuste le composant et ses icônes sans écraser
+     * les bordures d’erreur et de succès définies par Nextcloud.
+     */
+    & .input-field {
+      --input-padding-start: var(--ldv-input-padding-inline);
+      --input-padding-end: var(--ldv-input-padding-inline);
+      --input-border-radius: var(--ldv-input-radius);
+      --input-border-color: var(--ldv-input-border);
+
+      &.input-field--leading-icon {
+        --input-padding-start: var(--ldv-input-padding-icon-start);
+      }
+      &.input-field--trailing-icon {
+        --input-padding-end: var(--ldv-input-padding-icon-end);
+      }
+      &.input-field--pill {
+        --input-border-radius: var(--ldv-input-pill-radius);
+      }
+
+      & .input-field__input {
+        background-color: var(--ldv-input-bg);
+        color: var(--ldv-input-text);
+        border-width: var(--ldv-input-border-width);
+        padding-block: var(--ldv-input-padding-block);
+        box-shadow: var(--ldv-input-shadow);
+        font-size: var(--ldv-input-font-size);
+        &::placeholder {
+          color: var(--ldv-input-placeholder);
+        }
+        &:focus {
+          box-shadow: var(--ldv-input-focus-shadow);
+        }
+      }
+
+      &:not(.input-field--error, .input-field--success) .input-field__input:focus {
+        --input-border-color: var(--ldv-input-focus-border);
+        outline-color: var(--ldv-input-focus-border);
+      }
+
+      & .input-field__icon,
+      & .input-field__trailing-button .button-vue__icon {
+        color: var(--ldv-input-icon);
+      }
+    }
+
+    /* Champs HTML simples, notamment le renommage en ligne. */
+    & :is(input:not([type]), input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="password"], [type="tel"], [type="number"]), textarea):not(.input-field__input, [contenteditable], [aria-invalid="true"], .error, .success) {
+      background-color: var(--ldv-input-bg);
+      color: var(--ldv-input-text);
+      border: var(--ldv-input-border-width) solid var(--ldv-input-border);
+      border-radius: var(--ldv-input-radius);
+      padding-block: var(--ldv-input-padding-block);
+      padding-inline: var(--ldv-input-padding-inline);
+      box-shadow: var(--ldv-input-shadow);
+      font-size: var(--ldv-input-font-size);
+      &::placeholder {
+        color: var(--ldv-input-placeholder);
+      }
+      &:focus {
+        border-color: var(--ldv-input-focus-border);
+        box-shadow: var(--ldv-input-focus-shadow);
+      }
+    }
+
+    /* CASES — le carré et le symbole remplacent seulement les trois glyphes
+     * natifs des cases. Le clic, le clavier et l’indicateur de chargement
+     * restent gérés par le composant Nextcloud.
+     */
+    & .checkbox-content-checkbox:not(.checkbox-content--button-variant) .checkbox-content__icon:has(> :is(.checkbox-blank-outline-icon, .checkbox-marked-icon, .minus-box-icon)) {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: var(--icon-size);
+      block-size: var(--icon-height);
+
+      & > :is(.checkbox-blank-outline-icon, .checkbox-marked-icon, .minus-box-icon) {
+        opacity: 0;
+      }
+
+      &::before {
+        content: "";
+        grid-area: 1 / 1;
+        position: absolute;
+        box-sizing: border-box;
+        inline-size: var(--ldv-check-size);
+        block-size: var(--ldv-check-size);
+        border: var(--ldv-check-border-width) solid var(--ldv-check-border);
+        border-radius: var(--ldv-check-radius);
+        background-color: var(--ldv-check-bg);
+      }
+
+      &:has(> :is(.checkbox-marked-icon, .minus-box-icon))::before {
+        border-color: var(--ldv-check-checked-border);
+        background-color: var(--ldv-check-checked-bg);
+      }
+
+      &:has(> .checkbox-marked-icon)::after {
+        content: "";
+        position: absolute;
+        inline-size: calc(var(--ldv-check-size) * 0.52);
+        block-size: calc(var(--ldv-check-size) * 0.29);
+        border: solid var(--ldv-check-mark);
+        border-width: 0 0 var(--ldv-check-mark-width) var(--ldv-check-mark-width);
+        transform: translateY(-12%) rotate(-45deg);
+      }
+
+      &:has(> .minus-box-icon)::after {
+        content: "";
+        position: absolute;
+        inline-size: calc(var(--ldv-check-size) * 0.52);
+        block-size: var(--ldv-check-mark-width);
+        background-color: var(--ldv-check-mark);
+      }
+    }
+
+    /* MENUS D’ACTIONS — NcActions est monté ailleurs dans le DOM. */
+    & .v-popper__popper:is(.action-item__popper, .v-popper--theme-dropdown, .v-popper--theme-menu) {
+      & .v-popper__wrapper {
+        border-radius: var(--ldv-menu-radius);
+      }
+
+      & .v-popper__inner {
+        background-color: var(--ldv-menu);
+        border: var(--ldv-menu-border-width) solid var(--ldv-menu-border);
+        border-radius: var(--ldv-menu-radius);
+        padding: var(--ldv-menu-padding);
+        box-shadow: var(--ldv-menu-shadow);
+        -webkit-backdrop-filter: var(--ldv-menu-blur);
+        backdrop-filter: var(--ldv-menu-blur);
+      }
+
+      & .action-button {
+        background-color: var(--ldv-menu-item-bg);
+        color: var(--ldv-menu-item-text);
+        padding: var(--ldv-menu-item-padding);
+        border-radius: var(--ldv-menu-item-radius);
+
+        &:is(:hover, :focus-visible) {
+          background-color: var(--ldv-menu-item-hover);
+        }
+        & .action-button__icon {
+          color: var(--ldv-menu-item-icon);
+        }
+      }
+    }
+
+    /* MENU DU PROFIL — NcHeaderMenu, distinct des menus … et Nouveau. */
+    & #header-menu-user-menu {
+      background-color: var(--ldv-profile-bg);
+      border: var(--ldv-profile-border-width) solid var(--ldv-profile-border);
+      border-radius: var(--ldv-profile-radius);
+      /* Le composant AccountMenu impose padding: 0 !important. */
+      padding: var(--ldv-profile-padding) !important;
+      filter: none;
+      box-shadow: var(--ldv-profile-shadow);
+      -webkit-backdrop-filter: var(--ldv-profile-blur);
+      backdrop-filter: var(--ldv-profile-blur);
+
+      & .account-menu__list {
+        padding: var(--ldv-profile-list-padding);
+        gap: var(--ldv-profile-list-gap);
+      }
+
+      & .list-item {
+        background-color: var(--ldv-profile-item-bg);
+        color: var(--ldv-profile-item-text);
+        padding: var(--ldv-profile-item-padding);
+        border-radius: var(--ldv-profile-item-radius);
+
+        &:is(:hover, :focus-within) {
+          background-color: var(--ldv-profile-item-hover);
+        }
+        & .material-design-icon {
+          color: var(--ldv-profile-item-icon);
+        }
+        & img.account-menu-entry__icon {
+          opacity: var(--ldv-profile-item-image-opacity);
+          filter: var(--ldv-profile-item-image-filter);
+        }
+      }
+    }
+
+    & #user-menu .header-menu__caret {
+      border-bottom-color: var(--ldv-profile-bg);
+    }
+
+    /* styles/30-files.css */
+    & :is(#content, #content-vue).app-files {
+      /* Barre d’outils avec Nouveau, fil d’Ariane et filtres. padding-block règle l’espace en haut puis en bas. */
+      & .files-list__header {
+        border-block-end: var(--ldv-border-toolbar-width) solid var(--ldv-border-toolbar);
+        padding-block: var(--ldv-toolbar-padding-block);
+        padding-inline: var(--ldv-toolbar-padding-inline);
+        gap: var(--ldv-toolbar-gap);
+      }
+
+      /* En-tête du tableau des fichiers, distinct de la barre d’outils. */
+      & .files-list__thead {
+        background-color: var(--ldv-table-head);
+        padding: var(--ldv-table-head-padding);
+        & > tr {
+          border-block-end: var(--ldv-border-table-head-width) solid var(--ldv-border-table-head);
+        }
+      }
+
+      & .files-list__tfoot {
+        background-color: var(--ldv-footer-bg);
+        padding: var(--ldv-table-footer-padding);
+        & > tr {
+          border-block-start: var(--ldv-border-table-footer-width) solid var(--ldv-border-table-footer);
+        }
+      }
+
+      & .files-list:not(.files-list--grid) .files-list__row {
+        border-block-end: var(--ldv-border-table-row-width) solid var(--ldv-border-table-row);
+        & > :is(td, th) {
+          padding-block: var(--ldv-table-cell-padding-block);
+          padding-inline: var(--ldv-table-cell-padding-inline);
+        }
+      }
+
+      & .files-list--grid tbody.files-list__tbody {
+        --item-padding: var(--ldv-table-grid-padding);
+      }
+      & .files-list__filters:not(:empty) {
+        padding-block: var(--ldv-filter-padding-block);
+      }
+
+      /* Aperçu du README affiché au-dessus de la liste. */
+      & .files-list__header-workspace .rich-workspace--preview {
+        --color-main-background: transparent;
+      }
+
+      /* Élément actif dans la navigation latérale, par exemple Tous les fichiers. */
+      & .app-navigation-entry.active {
+        --color-primary-element: var(--ldv-sidebar-active-bg);
+        --color-primary-element-text: var(--ldv-ink);
+      }
+
+      /* Ligne active de la liste. Le glisser-déposer conserve son propre indicateur. */
+      & .files-list__row--active:not(.files-list__row--dragover) {
+        background-color: var(--ldv-selection);
+      }
+
+      & :is(.files-list__row, .files-list__row-icon) .favorite-marker-icon {
+        color: var(--ldv-amber);
+      }
+    }
+
+    /* styles/40-login.css */
+    /* Connexion : ne touche ni à la disposition du formulaire ni au logo natif. */
+    &:is(#body-login) {
+      & .guest-content {
+        color: var(--ldv-ink);
+        --color-main-background: var(--ldv-panel);
+      }
+
+      /* Nextcloud affiche le formulaire dans une carte guest-box. Le footer
+       * utilise aussi ce nom : le scope guest-content l'exclut. */
+      & .guest-content :is(.guest-box, #login-form) {
+        color: var(--ldv-ink);
+      }
+
+      & .guest-content .guest-box {
+        background-color: var(--ldv-login-bg);
+        border: var(--ldv-login-border-width) solid var(--ldv-login-border);
+        border-radius: var(--ldv-login-radius);
+        padding: var(--ldv-login-padding);
+        box-shadow: var(--ldv-login-shadow);
+        -webkit-backdrop-filter: var(--ldv-login-blur);
+        backdrop-filter: var(--ldv-login-blur);
+      }
+
+      & .guest-content :is(.input-field__input, input:is([type="text"], [type="password"], [type="email"])) {
+        padding-block: var(--ldv-login-input-padding-block);
+      }
+
+      & .guest-content :is(.button-vue--primary, .button-vue--vue-primary, button[type="submit"], input[type="submit"]) {
+        padding-block: var(--ldv-login-button-padding-block);
+      }
+    }
+
+    /* styles/50-dashboard.css */
+    /* Tableau de bord : les dimensions et l'ordre des widgets restent natifs. */
+    & :is(#content, #content-vue).app-dashboard {
+      background-color: var(--ldv-dashboard-bg);
+      & #app-dashboard {
+        color: var(--ldv-ink);
+        --color-background-plain-text: var(--ldv-ink);
+        & .panel {
+          background-color: var(--ldv-dashboard-widget-bg);
+          border: var(--ldv-dashboard-widget-border-width) solid var(--ldv-dashboard-widget-border);
+          border-radius: var(--ldv-dashboard-widget-radius);
+          box-shadow: var(--ldv-dashboard-widget-shadow);
+          padding: var(--ldv-dashboard-widget-padding);
+        }
+      }
+    }
+
+    /* styles/60-calendar.css */
+    /* Agenda : FullCalendar expose ses propres variables. On conserve les couleurs
+     * de calendrier, les événements et les états de sélection/drag natifs. */
+    & :is(#content, #content-vue).app-calendar {
+      background-color: var(--ldv-calendar-bg);
+      & .fc {
+        --fc-page-bg-color: var(--ldv-panel);
+        --fc-neutral-bg-color: var(--ldv-raised);
+        --fc-neutral-text-color: var(--ldv-muted);
+        --fc-border-color: var(--ldv-calendar-grid-line);
+        --fc-today-bg-color: var(--ldv-calendar-today-bg);
+        --fc-non-business-color: var(--ldv-calendar-offhours-bg);
+        --fc-now-indicator-color: var(--ldv-calendar-now);
+        --fc-list-event-hover-bg-color: var(--ldv-hover);
+        color: var(--ldv-ink);
+        & :is(.fc-col-header-cell, .fc-list-day-cushion) {
+          background-color: var(--ldv-calendar-heading-bg);
+        }
+        & :is(.fc-col-header-cell-cushion, .fc-daygrid-day-number, .fc-timegrid-axis-cushion) {
+          color: var(--ldv-ink);
+        }
+        & .fc-event {
+          border-radius: var(--ldv-calendar-event-radius);
+        }
+      }
+    }
+
+    /* styles/70-settings.css */
+    /* Préférences personnelles et administration partagent app-settings.
+     * Les composants Vue et les formulaires historiques coexistent. */
+    & :is(#content, #content-vue).app-settings {
+      background-color: var(--ldv-settings-bg);
+      & #app-content {
+        padding: var(--ldv-settings-content-padding);
+        & > .section {
+          background-color: var(--ldv-settings-section-bg);
+          border: var(--ldv-settings-section-border-width) solid var(--ldv-settings-section-border);
+          border-radius: var(--ldv-settings-section-radius);
+          margin-block-end: var(--ldv-settings-section-gap);
+          padding: var(--ldv-settings-section-padding);
+        }
+      }
+      & #app-navigation {
+        & :is(.app-navigation-personal, .app-navigation-administration) li.active > a {
+          background-color: var(--ldv-sidebar-active-bg);
+          color: var(--ldv-ink);
+        }
+        & .app-navigation-caption {
+          color: var(--ldv-muted);
+        }
+      }
+      /* Boutons historiques : ne pas modifier les actions destructrices ou les
+       * boutons d'état dont les couleurs portent une information. */
+      & :is(button, input[type="submit"], .button).primary:not(.button-vue, .error, .warning, .success, .danger) {
+        background-color: var(--ldv-button-primary-bg);
+        border-color: var(--ldv-button-primary-border);
+        color: var(--ldv-button-primary-text);
+        border-radius: var(--ldv-button-radius);
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+          background-color: var(--ldv-button-primary-hover);
+        }
+      }
+    }
+
+    /* variants/summer-night-hakone/overrides.css */
+    /* Summer Night Hakone : verre sombre, commandes arrondies, icônes natives par défaut.
+     * Le wallpaper est géré exclusivement par Nextcloud (préférences / administration). */
+    /* Rayons natifs de Nextcloud : commandes et surfaces. */
+    --border-radius-element: 14px;
+    --border-radius-large: 20px;
+    --border-radius-container: 24px;
+    --border-radius-container-large: 24px;
+    --border-radius-pill: 999px;
+    --color-background-plain-text: var(--ldv-ink);
+    --background-image-invert-if-bright: none;
+    --color-scrollbar: rgb(170 185 212 / 32%);
+
+    &:is(#body-user) #header {
+      --color-background-plain-text: var(--ldv-ink);
+      --background-image-invert-if-bright: none;
+    }
+    & :is(#content, #content-vue).app-dashboard {
+      background-color: var(--ldv-dashboard-bg);
+      border: 0;
+      box-shadow: none;
+      & #app-dashboard {
+        background-color: transparent;
+        & > h2 {
+          display: table;
+          margin: 16px auto 12px;
+          padding: var(--ldv-dashboard-heading-padding);
+          max-inline-size: 95%;
+          box-sizing: border-box;
+          color: var(--ldv-ink);
+          font-weight: 600;
+          background-color: var(--ldv-dashboard-heading-bg);
+          border-radius: var(--ldv-dashboard-heading-radius);
+          backdrop-filter: var(--ldv-blur);
+        }
+        & > .panels {
+          max-width: var(--ldv-dashboard-max-width);
+          gap: var(--ldv-dashboard-card-gap);
+        }
+        & > .panels > .panel {
+          width: var(--ldv-dashboard-card-width);
+          max-width: 100%;
+          margin: 6px;
+          min-width: 0;
+          & > .panel--header {
+            background-color: var(--ldv-dashboard-widget-header-bg);
+            border-start-start-radius: var(--ldv-dashboard-widget-radius);
+            border-start-end-radius: var(--ldv-dashboard-widget-radius);
+            padding: var(--ldv-dashboard-widget-header-padding);
+            & > h2 {
+              font-size: var(--ldv-dashboard-widget-title-size);
+              font-weight: 600;
+            }
+          }
+          & > .panel--content {
+            margin: var(--ldv-dashboard-widget-content-padding);
+          }
+        }
+      }
+    }
+    &:is(#body-login) .guest-content .guest-box {
+      color: var(--ldv-ink);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      --ldv-dashboard-heading-bg: var(--ldv-panel);
+      --ldv-dashboard-widget-header-bg: var(--ldv-raised);
+      --ldv-dashboard-bg: var(--ldv-panel);
+    }
+
+    /* Navigation et actions flottantes : une sélection bleue, des fonds discrets. */
+    & :is(#app-navigation, #app-navigation-vue) .app-navigation-entry.active {
+      --color-primary-element: var(--ldv-selection);
+      --color-primary-element-text: var(--ldv-ink);
+    }
+    /* Accent pour les interrupteurs natifs, sans modifier leur comportement. */
+    & input[type="checkbox"][role="switch"] {
+      accent-color: var(--ldv-ice);
+    }
+
+    /* styles/90-accessibility.css */
+    /* Focus clavier visible, y compris dans les menus montés hors de l'application. */
+    & :is(#header, #content, #content-vue, .guest-content, .v-popper__popper) :focus-visible {
+      outline: var(--ldv-focus-width) solid var(--ldv-focus-color);
+      outline-offset: -2px;
+    }
+
+    /* Les préférences de contraste élevé désactivent le thème entier (theme.py).
+     * La transparence réduite conserve la palette, mais supprime les effets. */
+    @media (prefers-reduced-transparency: reduce) {
+      --ldv-glass: var(--ldv-panel);
+      --ldv-pane: var(--ldv-lake);
+      --ldv-header: var(--ldv-lake);
+      --ldv-menu: var(--ldv-panel);
+      --ldv-profile-bg: var(--ldv-panel);
+      --ldv-menu-blur: none;
+      --ldv-profile-blur: none;
+      --ldv-table-head: var(--ldv-panel);
+      --ldv-blur: none;
+      --ldv-header-blur: none;
+      --ldv-login-bg: var(--ldv-panel);
+      --ldv-login-blur: none;
+      --ldv-dashboard-widget-bg: var(--ldv-panel);
+      --ldv-settings-section-bg: var(--ldv-panel);
+      --ldv-calendar-today-bg: var(--ldv-selection);
+
+      &:is(#body-user)::before {
+        display: none;
+      }
+      &:is(#body-user) #header {
+        --color-background-plain-text: var(--ldv-ink);
+        --background-image-invert-if-bright: none;
+      }
+    }
+  }
+}

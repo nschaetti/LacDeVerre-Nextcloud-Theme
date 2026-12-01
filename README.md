@@ -8,6 +8,7 @@ A glass-inspired customizable Nextcloud theme with light and dark variants. This
 | --- | --- | --- |
 | Alpine Winter | Dark, blue-grey glass and pixel-art file icons | `alpine-winter` |
 | Apalache Spring | Light, pale sage glass, floating dashboard cards and native icons | `apalache-spring` |
+| Summer Night Hakone | Dark iOS-inspired midnight glass, pill controls, blue accents and floating dashboard cards | `summer-night-hakone` |
 
 ## Install or update
 
@@ -20,6 +21,7 @@ From the repository root, with Python 3 and permission to run Nextcloud's `occ`:
 # Non-interactive installation or variant switch
 ./install.py --docker nextcloud --variant alpine-winter
 ./install.py --docker nextcloud --variant apalache-spring
+./install.py --docker nextcloud --variant summer-night-hakone
 
 # List all available variants (no server needed)
 ./install.py --list-variants
@@ -147,3 +149,7 @@ The source is designed for modern Firefox/Chromium with CSS nesting and `:has()`
 For first installation, verify login in a private browser window, Dashboard widgets, Calendar month/week/day, preferences and administration, then Files in list/grid modes. Check compact screens and high-contrast settings. No live Nextcloud instance was available to visually validate this update.
 
 The existing license and root wallpaper are unchanged. The lightweight committed Spring CSS omits embedded fonts and icons; the installer always generates the full version from the available assets.
+
+### Summer Night Hakone
+
+Use the recommended Geist Sans variable font (OFL 1.1) from https://vercel.com/font in `variants/summer-night-hakone/fonts/variable.woff2` (or `.ttf`), with its license. The current system font stack is used until the file is provided. Use `variants/summer-night-hakone/wallpaper.webp` (or `wallpaper.png` / `wallpaper.jpg`), then install with `--install-wallpaper` if desired. No CSS wallpaper override is applied. Build a portable preview with `python3 theme.py --variant summer-night-hakone --no-assets --output summer-night-hakone.css`.

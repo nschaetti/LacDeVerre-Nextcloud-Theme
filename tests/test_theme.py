@@ -178,6 +178,17 @@ class ThemeTests(unittest.TestCase):
             run.assert_called_once_with(['php', 'occ'], 'config:app:set',
                                         'theming_customcss', 'customcss', '--value=test')
 
+    def test_summer_night_hakone(self):
+        css = theme.render('Summer Night Hakone', include_assets=False)
+        self.assertIn('--ldv-color-scheme: dark;', css)
+        self.assertIn("--ldv-font-family: 'Geist'", css)
+        self.assertIn('--ldv-button-radius: 999px;', css)
+        self.assertIn('--ldv-dashboard-bg: transparent;', css)
+        self.assertNotIn('--image-background:', css)
+        self.assertNotIn('image-rendering: pixelated', css)
+        self.assertEqual(theme.resolve_variant('Summer Night Hakone'), 'summer-night-hakone')
+        self.assertEqual(css, (theme.ROOT / 'summer-night-hakone.css').read_text(encoding='utf-8'))
+
     def test_list_without_target(self):
         self.assertTrue(parse_args(['--list-variants']).list_variants)
 
