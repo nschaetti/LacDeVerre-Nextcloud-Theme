@@ -53,7 +53,7 @@ def resolve_variant(value):
     raise ValueError(f'Unknown variant {value!r}. Available: {", ".join(available)}')
 
 
-def asset_url(folder, relative):
+def asset_url(folder, relative, publish=None):
     """Embed a local variant asset; never read a file outside the variant."""
     folder = folder.resolve()
     path = (folder / relative).resolve()
@@ -63,6 +63,8 @@ def asset_url(folder, relative):
         raise ValueError(f'Missing variant asset: {relative}')
     if not 0 < path.stat().st_size <= MAX_ASSET_BYTES:
         raise ValueError(f'Asset is empty or exceeds 2 MiB: {relative}')
+    if publish is not None:
+        return publish(path)
     encoded = base64.b64encode(path.read_bytes()).decode('ascii')
     return f'url("data:{MIME[path.suffix.lower()]};base64,{encoded}")'
 
@@ -75,8 +77,8 @@ def find_asset(folder, stem, extensions):
     return None
 
 
-def expand_assets(css, folder):
-    return ASSET_REF.sub(lambda m: asset_url(folder, m[2]), css)
+def expand_assets(css, folder, publish=None):
+    return ASSET_REF.sub(lambda m: asset_url(folder, m[2], publish), css)
 
 
 def repository_asset(relative, directory, extensions):
@@ -108,7 +110,7 @@ def wallpaper_path(variant):
     return None
 
 
-def font_rules(folder, key):
+def font_rules(folder, key, publish=None):
     family = f'"LDV {key}"'
     faces = []
     for style, variable_name, static_names in (
@@ -141,21 +143,21 @@ def font_rules(folder, key):
         fmt = FONT_FORMATS[Path(path).suffix.lower()]
         rules.append('@font-face {\n'
                      f'  font-family: {family};\n'
-                     f'  src: {asset_url(base, path)} format("{fmt}");\n'
+                     f'  src: {asset_url(base, path, publish)} format("{fmt}");\n'
                      f'  font-weight: {weight};\n'
                      f'  font-style: {style};\n'
                      '  font-display: swap;\n}')
     return '\n\n'.join(rules), f'--ldv-bundled-font: {family}, var(--ldv-font-family, system-ui, sans-serif);'
 
 
-def visual_assets(folder):
+def visual_assets(folder, publish=None):
     """Convention-based assets; missing files keep native icons."""
     rules = []
     for kind in ('folder', 'file'):
         relative = find_asset(folder, f'icons/{kind}', ICON_EXTENSIONS)
         if relative:
             rules.append(f'& :is(#content, #content-vue).app-files .files-list__row-icon > .{kind}-icon {{\n'
-                         f'  background-image: {asset_url(folder, relative)};\n'
+                         f'  background-image: {asset_url(folder, relative, publish)};\n'
                          '  background-position: center;\n  background-repeat: no-repeat;\n'
                          '  background-size: var(--ldv-file-icon-size, 90%);\n'
                          '  image-rendering: auto;\n  & > svg { opacity: 0; }\n}')
@@ -171,14 +173,14 @@ def visual_assets(folder):
         selector = (f'& #header a.app-menu-entry__link:is([href*="/apps/{app}/"], '
                     f'[href$="/apps/{app}"], [href*="/apps/{app}?"]) .app-menu-icon')
         rules.append(f'{selector} {{\n'
-                     f'  background-image: {asset_url(folder, relative)};\n'
+                     f'  background-image: {asset_url(folder, relative, publish)};\n'
                      '  background-position: center;\n  background-repeat: no-repeat;\n'
                      '  background-size: var(--ldv-app-icon-size, contain);\n  filter: none;\n'
                      '  & .app-menu-icon__icon { opacity: 0; }\n}')
     return '\n\n'.join(rules)
 
 
-def render(variant=DEFAULT, *, include_assets=True):
+def render(variant=DEFAULT, *, include_assets=True, publish=None):
     key = resolve_variant(variant)
     folder = ROOT / 'variants' / key
     tokens = folder / 'tokens.css'
@@ -188,15 +190,15 @@ def render(variant=DEFAULT, *, include_assets=True):
     if custom.is_file():
         files.append(custom)
     chunks = []
-    faces, font_token = font_rules(folder, key) if include_assets else ('', '')
+    faces, font_token = font_rules(folder, key, publish) if include_assets else ('', '')
     for path in files:
         css = path.read_text(encoding='utf-8').strip()
         if '/* BEGIN Lac de Verre */' in css or '/* END Lac de Verre */' in css:
             raise ValueError(f'Reserved install markers in {path}')
         if path == tokens and font_token:
             css += '\n' + font_token
-        chunks.append(f'/* {path.relative_to(ROOT).as_posix()} */\n{expand_assets(css, folder)}')
-    assets = visual_assets(folder) if include_assets else ''
+        chunks.append(f'/* {path.relative_to(ROOT).as_posix()} */\n{expand_assets(css, folder, publish)}')
+    assets = visual_assets(folder, publish) if include_assets else ''
     if assets:
         chunks.append('/* Automatically embedded variant assets */\n' + assets)
     accessibility = ROOT / 'styles' / '90-accessibility.css'

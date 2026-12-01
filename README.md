@@ -89,7 +89,7 @@ cp -r variants/alpine-winter variants/my-variant
 
 Edit `variants/my-variant/variant.json` to change its display name, then edit `tokens.css`. The variant id is its folder name. It will automatically appear in the installation menu. If the variant needs its own extra rules, add `overrides.css` inside that directory using `&` as the shared body selector. Accessibility rules are applied last.
 
-Keep `--ldv-panel-rgb` and `--ldv-ice-rgb` synchronized with their corresponding colors. The tokens have comments in French. Optional variant assets are embedded by the compiler, without external requests.
+Keep `--ldv-panel-rgb` and `--ldv-ice-rgb` synchronized with their corresponding colors. The tokens have comments in French. Optional variant assets are installed locally, without external requests.
 
 Preview a variant using Stylus or Nextcloud Custom CSS by generating a single file:
 
@@ -123,7 +123,7 @@ variants/apalache-spring/
 ```
 
 Set `--ldv-font-family` to use system fonts; bundled WOFF2 files are optional.
-Use `fonts/variable.woff2` for a variable font or the regular/bold pair; WOFF, TTF and OTF are also supported, as is `variable-italic.ttf`. Variant-local files take precedence over configured repository paths. Apalache Spring already maps the normal and italic Inter variable TTF files under `fonts/Apalache-Spring-Inter/` in its variant.json. The installer embeds web fonts and icons in the CSS stored inside the Nextcloud instance through OCC, so every browser receives the font without OS installation. Additional scoped CSS may reference `url("asset:icons/custom.svg")`. Missing icons retain native appearance.
+Use `fonts/variable.woff2` for a variable font or the regular/bold pair; WOFF, TTF and OTF are also supported, as is `variable-italic.ttf`. Variant-local files take precedence over configured repository paths. Apalache Spring already maps the normal and italic Inter variable TTF files under `fonts/Apalache-Spring-Inter/` in its variant.json. The installer copies web fonts and icons to the Nextcloud web root under `themes/lac-de-verre-assets/` for Docker, Compose and host path deployments. CSS references content-addressed local URLs, so every browser receives the font without OS installation or storing large binaries in the database. Existing files are retained for cached stylesheets. The web user must be able to write this directory. For subdirectory deployments the URL prefix is inferred from `overwritewebroot` or `overwrite.cli.url`; override it with `--webroot /cloud`. The web server must serve static font files from this directory. Additional scoped CSS may reference `url("asset:icons/custom.svg")`. Missing icons retain native appearance.
 
 The wallpaper `images/Apalache-Spring.png` is mapped in variant.json, and a variant-local `wallpaper.webp` (or JPG/PNG) takes precedence. To install the image as the native instance default:
 
@@ -133,13 +133,7 @@ The wallpaper `images/Apalache-Spring.png` is mapped in variant.json, and a vari
 
 Without this option, the current Nextcloud wallpaper is untouched. Users can change their own wallpaper in Preferences → Appearance. The option supports Docker, Compose and host `--path`. It uploads the image through `theming:config background` and does not embed it into CSS.
 
-Large stylesheets are passed to OCC via `config:import /dev/stdin` instead of
-command-line arguments; the installer imports only the Custom CSS app setting
-and verifies it. This assumes Linux/POSIX with /dev/stdin and an OCC wrapper
-forwarding stdin. Limit each asset to 2 MiB and the combined CSS to 4 MiB.
-Prefer small WebP, SVG and WOFF2 files; verify database and app limits on your
-instance. Data URLs work with Nextcloud's default CSP for images and fonts;
-custom policies may differ. No logo configuration is changed. Only the explicit wallpaper option changes the instance default.
+The Docker/Compose/host installers keep the generated stylesheet small using static assets. Standalone CSS generation and the generic `--occ` wrapper retain data URL embedding for compatibility; large embedded stylesheets may exceed OCC or database limits. Prefer the Docker, Compose or host installer. Limit each asset to 2 MiB. Prefer WOFF2 and optimized SVG/WebP. No logo configuration is changed. Only the explicit wallpaper option changes the instance default.
 
 ```bash
 python3 theme.py --variant apalache-spring --no-assets --output apalache-spring.css

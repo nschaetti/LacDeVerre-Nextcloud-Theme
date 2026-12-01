@@ -10,8 +10,9 @@ import shlex
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit, quote
 
-from theme import DEFAULT, font_rules, render, resolve_variant, variants, wallpaper_path, ROOT
+from theme import DEFAULT, render, resolve_variant, variants, wallpaper_path
 
 APP = 'theming_customcss'
 BEGIN = '/* BEGIN Lac de Verre */'
@@ -29,6 +30,7 @@ def parse_args(argv=None):
     target.add_argument('--occ', metavar='COMMAND', help="custom occ command, e.g. 'sudo nextcloud.occ'")
     parser.add_argument('--user', default='www-data', help='Nextcloud web user')
     parser.add_argument('--variant', help='variant id or display name')
+    parser.add_argument('--webroot', help='Nextcloud URL path (e.g. /cloud); normally auto-detected')
     parser.add_argument('--install-wallpaper', action='store_true', help='set the selected variant image as the native instance default wallpaper; personal choices remain available')
     parser.add_argument('--list-variants', action='store_true', help='list variants without contacting Nextcloud')
     args = parser.parse_args(argv)
@@ -64,10 +66,74 @@ def run_occ(command, *arguments, input_text=None):
     if input_text is not None and command[:2] == ['docker', 'exec']:
         command = [*command[:2], '-i', *command[2:]]
     result = subprocess.run([*command, '--no-interaction', *arguments], text=True,
-                            input=input_text, stdout=subprocess.PIPE, check=False)
+                            input=input_text, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
     if result.returncode:
-        raise RuntimeError(f'occ {arguments[0]} failed (exit {result.returncode})')
+        detail = (result.stderr or result.stdout or '').strip()
+        # Do not dump large CSS or encoded assets in exception messages.
+        detail = re.sub(r'data:[^\s\"\']{100,}', '[embedded asset omitted]', detail)[:3000]
+        raise RuntimeError(f'occ {arguments[0]} failed (exit {result.returncode}): {detail or "no diagnostic output"}')
     return result.stdout
+
+
+ASSET_DIR = 'themes/lac-de-verre-assets'
+
+
+def asset_webroot(args, command):
+    """Infer the installation's URL prefix; allow an explicit override."""
+    if args.webroot is not None:
+        root = args.webroot
+    else:
+        root = run_occ(command, 'config:system:get', 'overwritewebroot', '--default-value=').strip()
+        if not root:
+            cli_url = run_occ(command, 'config:system:get', 'overwrite.cli.url', '--default-value=').strip()
+            root = urlsplit(cli_url).path
+    if root and (not root.startswith('/') or root.startswith('//')
+                 or any(part in ('.', '..') for part in root.split('/'))
+                 or any(c in root for c in '?#\\\r\n')):
+        raise ValueError('Invalid --webroot; use a path such as /cloud or /')
+    return quote(root.rstrip('/'), safe='/%-._~')
+
+
+def asset_publisher(args, command):
+    """Copy immutable assets to Nextcloud's web root, outside the database.
+
+    Called while rendering CSS; only content-addressed filenames are created.
+    Old assets remain available for cached stylesheets and other variants.
+    """
+    webroot = None
+    published = set()
+
+    def publish(path):
+        nonlocal webroot
+        if webroot is None:
+            webroot = asset_webroot(args, command)
+        content = path.read_bytes()
+        filename = sha256(content).hexdigest() + path.suffix.lower()
+        if filename not in published:
+            if args.docker or args.compose:
+                prefix = command[:-2]
+                if args.docker:
+                    prefix = [*prefix[:2], '-i', *prefix[2:]]
+                directory = ASSET_DIR
+            else:
+                prefix = [] if getpass.getuser() == args.user else ['sudo', '-u', args.user, '--']
+                directory = str(Path(args.path).expanduser().resolve() / ASSET_DIR)
+            script = (
+                'set -eu; umask 022; dir=$1; name=$2; '
+                'mkdir -p "$dir"; tmp=$(mktemp "$dir/.ldv.XXXXXXXX"); '
+                'trap \'rm -f "$tmp"\' EXIT; '
+                'cat > "$tmp"; chmod 644 "$tmp"; mv -f "$tmp" "$dir/$name"'
+            )
+            result = subprocess.run([*prefix, 'sh', '-c', script, 'ldv-asset', directory, filename],
+                                    input=content, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if result.returncode:
+                raise RuntimeError(f'Cannot install static asset {path.name}: '
+                                   + result.stderr.decode(errors='replace').strip()[:2000])
+            published.add(filename)
+            print(f'Installed web asset: {path.name}')
+        return f'url("{webroot}/{ASSET_DIR}/{filename}")'
+
+    return publish
 
 
 def read_config(command, key):
@@ -176,7 +242,11 @@ def main(argv=None):
     image = wallpaper_path(selected) if args.install_wallpaper else None
     if args.install_wallpaper and image is None:
         raise ValueError(f'No wallpaper found for {selected}')
-    updated = update_stylesheet(current, render(selected) if selected else None)
+    # Validate existing markers before publishing files or changing anything.
+    update_stylesheet(current, None)
+    publish = asset_publisher(args, command) if selected and not args.occ else None
+    stylesheet = render(selected, publish=publish) if selected else None
+    updated = update_stylesheet(current, stylesheet)
     # Keep the database-backed Custom CSS response reasonably small.
     if len(updated.encode('utf-8')) > 4 * 1024 * 1024:
         raise ValueError('Combined stylesheet exceeds 4 MiB; optimize wallpaper, icons or fonts')
@@ -195,8 +265,10 @@ def main(argv=None):
         if read_config(command, 'cachebuster') != cache_version:
             run_occ(command, 'config:app:set', APP, 'cachebuster', f'--value={cache_version}')
     if selected:
-        faces, _ = font_rules(ROOT / 'variants' / selected, selected)
-        print('Bundled web font installed via Custom CSS.' if faces else 'Using the variant system font stack.')
+        if '@font-face {' in stylesheet:
+            print('Bundled web font installed as static assets.' if publish else 'Bundled web font embedded in Custom CSS.')
+        else:
+            print('Using the variant system font stack.')
     if image:
         install_wallpaper(args, command, image)
     print(f'Lac de Verre — {variants()[selected]["name"]} installed.' if selected else 'Lac de Verre removed.')

@@ -133,6 +133,37 @@ class ThemeTests(unittest.TestCase):
                 self.assertIn('theming:config background', ' '.join(cmd))
                 self.assertEqual(run.call_args.kwargs['input'], b'image')
 
+    def test_static_asset_render_and_upload(self):
+        from install import asset_publisher, occ_command, ASSET_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(theme.ROOT / 'styles', root / 'styles')
+            shutil.copytree(theme.ROOT / 'variants', root / 'variants')
+            font = root / 'variants' / 'apalache-spring' / 'fonts' / 'variable.ttf'
+            font.write_bytes(b'x' * 900_000)
+            args = parse_args(['--docker', 'nextcloud', '--webroot', '/cloud'])
+            with patch.object(theme, 'ROOT', root), patch('install.subprocess.run') as run:
+                run.return_value.returncode = 0
+                publish = asset_publisher(args, occ_command(args))
+                css = theme.render('apalache-spring', publish=publish)
+                self.assertIn('/cloud/' + ASSET_DIR + '/', css)
+                self.assertIn('.ttf") format("truetype")', css)
+                self.assertNotIn('data:font/', css)
+                self.assertLess(len(css.encode()), 65_000)
+                cmd = run.call_args.args[0]
+                self.assertEqual(cmd[:3], ['docker', 'exec', '-i'])
+                self.assertEqual(run.call_args.kwargs['input'], font.read_bytes())
+                self.assertIn('chmod 644', ' '.join(cmd))
+
+    def test_occ_error_includes_diagnostic(self):
+        from install import run_occ
+        with patch('install.subprocess.run') as run:
+            run.return_value.returncode = 1
+            run.return_value.stderr = ''
+            run.return_value.stdout = 'The file must contain a valid json array'
+            with self.assertRaisesRegex(RuntimeError, 'valid json array'):
+                run_occ(['php', 'occ'], 'config:import', '/dev/stdin', input_text='{}')
+
     def test_write_large_css_via_stream(self):
         value = 'x' * 150_000
         with patch('install.run_occ') as run, patch('install.read_config', return_value=value):
